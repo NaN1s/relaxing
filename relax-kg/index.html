@@ -1,0 +1,1302 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Relax KG — магазин для взрослых</title>
+<meta name="claude:search" content="Сайт интернет-магазина товаров для взрослых Relax KG в фиолетовых тонах с анимированным фоном и своим логотипом-лотосом. Покупатель выбирает товары по категориям «Мужское», «Женское» и «Для двоих», складывает их в корзину и отправляет заказ менеджеру в WhatsApp или Telegram. Есть переключатель языка — русский и кыргызский, меню слева вверху и админ-панель для добавления и редактирования товаров, картинок и описаний.">
+<meta name="description" content="Relax KG — магазин для взрослых в Кыргызстане. Анонимная упаковка, доставка, консультация менеджера.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#12061f;--bg2:#1b0a2e;--card:#22103a;--card2:#2c1549;--line:rgba(230,200,255,.13);--ink:#f7f0ff;--mut:#bfadd8;--p:#a855f7;--p2:#6d28d9;--pk:#ff4fa3;--ok:#34d399;--r:22px;--hf:'Unbounded',system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'Manrope',system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:var(--hf);line-height:1.08;margin:0}
+h2{font-size:clamp(28px,4.4vw,44px)}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--pk);outline-offset:3px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 24px;border-radius:999px;border:0;background:linear-gradient(120deg,var(--p),var(--pk));color:#fff;font-weight:700;text-decoration:none;position:relative;overflow:hidden;transition:transform .2s,box-shadow .2s;box-shadow:0 10px 30px -10px rgba(255,79,163,.7)}
+.btn:hover{transform:translateY(-2px);box-shadow:0 16px 40px -12px rgba(255,79,163,.9)}
+.btn.ghost{background:rgba(255,255,255,.06);border:1px solid var(--line);box-shadow:none}
+.btn.sm{min-height:40px;padding:0 16px;font-size:14px}
+.ripple{position:absolute;border-radius:50%;background:rgba(255,255,255,.45);transform:scale(0);animation:rip .6s ease-out forwards;pointer-events:none}
+@keyframes rip{to{transform:scale(4);opacity:0}}
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .8s,transform .8s}
+.reveal.in{opacity:1;transform:none}
+input,select,textarea{width:100%;min-height:46px;padding:10px 14px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.05);font-size:16px}
+textarea{min-height:90px;resize:vertical}
+select option{background:var(--bg2)}
+label{display:block;font-size:14px;color:var(--mut);margin:12px 0 6px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<!-- ===== Возрастной экран 18+ ===== -->
+<style>
+#gate{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:20px;background:radial-gradient(circle at 30% 20%,#4c1d95,transparent 60%),radial-gradient(circle at 80% 90%,#9d174d,transparent 55%),#0d0418}
+#gate.hide{opacity:0;visibility:hidden;transition:.6s}
+.gbox{max-width:440px;text-align:center}
+.gbox svg{width:120px;height:120px;animation:float 4s ease-in-out infinite}
+.gbox h2{font-size:28px;margin:18px 0 10px}
+.gbox p{color:var(--mut);margin:0 0 24px}
+.gbox .row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+@keyframes float{50%{transform:translateY(-10px)}}
+</style>
+<div id="gate" role="dialog" aria-modal="true" aria-labelledby="gateT">
+  <div class="gbox">
+    <div class="lang" role="group" aria-label="Язык / Тил" style="width:max-content;margin:0 auto 18px"><button data-lang="ru" class="on">RU</button><button data-lang="ky">KG</button></div>
+    <svg viewBox="0 0 64 64" aria-hidden="true"><use href="#lotus"/></svg>
+    <h2 id="gateT" data-i18n="gate_t">Вам уже есть 18 лет?</h2>
+    <p data-i18n="gate_p">Сайт Relax KG содержит товары для взрослых. Подтвердите, пожалуйста, свой возраст.</p>
+    <div class="row">
+      <button class="btn" id="gateYes" data-i18n="gate_yes">Да, мне 18+</button>
+      <a class="btn ghost" href="https://www.google.com" data-i18n="gate_no">Нет, уйти</a>
+    </div>
+  </div>
+</div>
+
+<!-- SVG-символы логотипа -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c084fc"/><stop offset=".55" stop-color="#a855f7"/><stop offset="1" stop-color="#ff4fa3"/></linearGradient>
+    <linearGradient id="lg2" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#7c3aed"/><stop offset="1" stop-color="#f472b6"/></linearGradient>
+  </defs>
+  <symbol id="lotus" viewBox="0 0 64 64">
+    <circle cx="32" cy="32" r="30" fill="url(#lg2)" opacity=".25"/>
+    <circle cx="32" cy="32" r="30" fill="none" stroke="url(#lg)" stroke-width="1.6"/>
+    <path d="M32 46C21 44 13 36 11 25c11 2 18 9 21 21Z" fill="url(#lg)" opacity=".85"/>
+    <path d="M32 46c11-2 19-10 21-21-11 2-18 9-21 21Z" fill="url(#lg)" opacity=".85"/>
+    <path d="M32 12c7 9 8 22 0 34-8-12-7-25 0-34Z" fill="#fff"/>
+    <path d="M15 51q8.5-5 17 0t17 0" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="i-cart" viewBox="0 0 24 24"><path d="M3 4h2l2.4 10.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 1.9-1.4L21 8H6.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="10" cy="20" r="1.6" fill="currentColor"/><circle cx="17" cy="20" r="1.6" fill="currentColor"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="i-wa" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8 0-1.3.7-2 1-2.3.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .6l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.8-.1 1.4Z" fill="currentColor"/></symbol>
+  <symbol id="i-tg" viewBox="0 0 24 24"><path d="M21.5 3.6 2.9 10.8c-1.3.5-1.2 1.2-.2 1.5l4.7 1.5 1.8 5.6c.2.6.4.8.9.8.4 0 .6-.2.9-.4l2.3-2.2 4.7 3.5c.9.5 1.5.2 1.7-.8l3.1-14.6c.3-1.3-.5-1.9-1.3-1.6ZM9 13.5l9.4-6c.5-.3.9-.1.5.2l-7.8 7-.3 3.4L9 13.5Z" fill="currentColor"/></symbol>
+</svg>
+
+<!-- ===== Шапка ===== -->
+<style>
+header{position:sticky;top:0;z-index:40;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);background:rgba(18,6,31,.72);border-bottom:1px solid var(--line)}
+.hbar{display:flex;align-items:center;gap:14px;height:70px}
+.burger{width:48px;height:48px;border-radius:16px;border:1px solid var(--line);background:rgba(255,255,255,.05);display:grid;place-items:center;flex:none}
+.burger span{display:block;width:20px;height:2px;background:#fff;border-radius:2px;position:relative;transition:.3s}
+.burger span::before,.burger span::after{content:"";position:absolute;left:0;width:20px;height:2px;background:#fff;border-radius:2px;transition:.3s}
+.burger span::before{top:-6px}.burger span::after{top:6px;width:13px}
+.burger:hover span::after{width:20px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.logo svg{width:42px;height:42px;flex:none}
+.logo b{font-family:var(--hf);font-size:20px;letter-spacing:.01em}
+.logo i{font-style:normal;font-family:var(--hf);font-size:11px;padding:3px 7px;border-radius:999px;background:linear-gradient(120deg,var(--p),var(--pk));margin-left:4px;vertical-align:3px}
+.hnav{display:flex;gap:6px;margin-left:auto}
+.hnav a{padding:8px 14px;border-radius:999px;text-decoration:none;color:var(--mut);font-weight:600;font-size:15px;transition:.2s}
+.hnav a:hover{color:#fff;background:rgba(255,255,255,.07)}
+.cartBtn{margin-left:8px;position:relative;width:48px;height:48px;border-radius:16px;border:0;background:linear-gradient(120deg,var(--p2),var(--pk));color:#fff;display:grid;place-items:center;flex:none}
+.cartBtn svg{width:22px;height:22px}
+.cartBtn em{position:absolute;top:-6px;right:-6px;min-width:22px;height:22px;padding:0 6px;border-radius:11px;background:#fff;color:var(--p2);font:700 12px/22px var(--hf);font-style:normal}
+.cartBtn.bump{animation:bump .45s}
+@keyframes bump{40%{transform:scale(1.25) rotate(-8deg)}}
+.lang{display:flex;gap:2px;padding:4px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.05);margin-left:8px;flex:none}
+.lang button{min-width:44px;height:38px;border:0;border-radius:999px;background:none;font:700 13px var(--hf);color:var(--mut);transition:.25s}
+.lang button.on{background:linear-gradient(120deg,var(--p),var(--pk));color:#fff;box-shadow:0 6px 18px -6px rgba(255,79,163,.8)}
+@media(max-width:860px){.hnav{display:none}.hbar .lang{margin-left:auto}}
+@media(max-width:420px){.hbar .logo b{display:none}}
+</style>
+<header>
+  <div class="wrap hbar">
+    <button class="burger" id="menuBtn" aria-label="Открыть меню" aria-expanded="false"><span></span></button>
+    <a class="logo" href="#top" aria-label="Relax KG — на главную">
+      <svg viewBox="0 0 64 64"><use href="#lotus"/></svg>
+      <b>Relax<i>KG</i></b>
+    </a>
+    <nav class="hnav" aria-label="Категории">
+      <a href="#catalog" data-cat="men" data-i18n="c_men">Мужское</a>
+      <a href="#catalog" data-cat="women" data-i18n="c_women">Женское</a>
+      <a href="#catalog" data-cat="couple" data-i18n="c_couple">Для двоих</a>
+      <a href="#how" data-i18n="nav_how">Как заказать</a>
+    </nav>
+    <div class="lang" role="group" aria-label="Язык / Тил"><button data-lang="ru" class="on">RU</button><button data-lang="ky">KG</button></div>
+    <button class="cartBtn" id="cartBtn" aria-label="Корзина"><svg><use href="#i-cart"/></svg><em id="cartCount">0</em></button>
+  </div>
+</header>
+
+<!-- ===== Боковое меню (левый верхний угол) ===== -->
+<style>
+.shade{position:fixed;inset:0;z-index:50;background:rgba(8,2,16,.6);backdrop-filter:blur(4px);opacity:0;visibility:hidden;transition:.35s}
+.shade.on{opacity:1;visibility:visible}
+#side{position:fixed;z-index:60;top:0;left:0;bottom:0;width:min(340px,88vw);background:linear-gradient(170deg,#2a1150,#140726 70%);border-right:1px solid var(--line);transform:translateX(-102%);transition:transform .45s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column;padding:20px;overflow-y:auto}
+#side.on{transform:none}
+.shead{display:flex;align-items:center;justify-content:space-between;margin-bottom:22px}
+.xbtn{width:44px;height:44px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.05);display:grid;place-items:center;flex:none}
+.xbtn svg{width:20px;height:20px}
+.slab{font-size:13px;color:var(--mut);margin:18px 4px 8px}
+.slink{display:flex;align-items:center;gap:14px;width:100%;padding:12px 14px;border-radius:16px;border:0;background:none;text-align:left;text-decoration:none;font-weight:600;font-size:17px;transition:.25s;opacity:0;transform:translateX(-20px)}
+#side.on .slink{opacity:1;transform:none}
+.slink:hover{background:rgba(255,255,255,.07)}
+.slink .dot{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;flex:none;font-family:var(--hf);font-size:14px}
+.slink small{margin-left:auto;color:var(--mut);font-weight:500;font-size:13px}
+.sadmin{margin-top:auto;padding-top:18px;border-top:1px solid var(--line)}
+.sadmin .slink{background:rgba(168,85,247,.14);border:1px solid rgba(168,85,247,.35)}
+.sadmin svg{width:20px;height:20px}
+</style>
+<div class="shade" id="shade"></div>
+<aside id="side" aria-label="Меню" aria-hidden="true">
+  <div class="shead">
+    <a class="logo" href="#top"><svg viewBox="0 0 64 64"><use href="#lotus"/></svg><b>Relax<i>KG</i></b></a>
+    <button class="xbtn" id="sideClose" aria-label="Закрыть меню"><svg><use href="#i-x"/></svg></button>
+  </div>
+  <div class="slab" data-i18n="m_menu">Меню</div>
+  <a class="slink" href="#top"><span class="dot" style="background:#3b1a6b">⌂</span><span data-i18n="m_home">Главная</span></a>
+  <a class="slink" href="#catalog" data-cat="all"><span class="dot" style="background:#4c1d95">★</span><span data-i18n="m_all">Весь каталог</span><small id="sAll"></small></a>
+  <div class="slab" data-i18n="m_cats">Категории</div>
+  <div id="sideCats"></div>
+  <div class="slab" data-i18n="m_info">Информация</div>
+  <a class="slink" href="#how"><span class="dot" style="background:#3b1a6b">?</span><span data-i18n="nav_how">Как заказать</span></a>
+  <a class="slink" href="#contacts"><span class="dot" style="background:#3b1a6b">@</span><span data-i18n="m_contacts">Контакты</span></a>
+  <div class="sadmin">
+    <button class="slink" id="adminOpen"><span class="dot" style="background:linear-gradient(120deg,var(--p2),var(--pk))"><svg><use href="#i-lock"/></svg></span>Админ-панель</button>
+  </div>
+</aside>
+
+<!-- ===== Главный экран ===== -->
+<style>
+#top{position:relative;overflow:hidden;min-height:calc(100svh - 70px);display:flex;align-items:center;padding:50px 0 70px;background:radial-gradient(ellipse at 70% 40%,#3b0f6e 0%,transparent 60%),radial-gradient(ellipse at 10% 90%,#5b1046 0%,transparent 55%),var(--bg)}
+#fx{position:absolute;inset:0;width:100%;height:100%}
+.blob{position:absolute;border-radius:50%;filter:blur(60px);opacity:.55;animation:drift 14s ease-in-out infinite alternate}
+.b1{width:420px;height:420px;background:#7c3aed;top:-120px;right:8%}
+.b2{width:340px;height:340px;background:#db2777;bottom:-120px;left:-60px;animation-delay:-5s}
+.b3{width:260px;height:260px;background:#a855f7;top:40%;left:45%;animation-delay:-9s}
+@keyframes drift{to{transform:translate(60px,-40px) scale(1.15)}}
+.hgrid{position:relative;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:40px;align-items:center}
+.hero-t{font-size:clamp(36px,6vw,64px);line-height:1.02}
+.hero-t span{background:linear-gradient(120deg,#e9d5ff,var(--pk));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-p{font-size:clamp(16px,2vw,19px);color:var(--mut);max-width:520px;margin:22px 0 30px}
+.hbtns{display:flex;gap:12px;flex-wrap:wrap}
+.chips{display:flex;gap:10px;flex-wrap:wrap;margin-top:34px}
+.chip{padding:8px 14px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid var(--line);font-size:14px;color:var(--mut)}
+.chip b{color:#fff}
+.hart{position:relative;aspect-ratio:1;max-width:480px;width:100%;justify-self:center;transition:transform .2s}
+.hart .ring{position:absolute;inset:0;animation:spin 26s linear infinite}
+.hart .ring text{font:700 15px var(--hf);letter-spacing:.32em;fill:#e9d5ff}
+.hart .core{position:absolute;inset:16%;filter:drop-shadow(0 30px 60px rgba(168,85,247,.55));animation:float 5s ease-in-out infinite}
+.orb{position:absolute;border-radius:50%;background:radial-gradient(circle at 30% 30%,#fff,#f0abfc 30%,#a855f7 70%);box-shadow:0 0 30px #d946ef;animation:orbit 9s linear infinite}
+.o1{width:22px;height:22px;top:8%;left:50%;transform-origin:0 220px}
+.o2{width:14px;height:14px;top:50%;left:6%;animation-duration:12s;animation-direction:reverse;transform-origin:200px 0}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes orbit{to{rotate:360deg}}
+@media(max-width:860px){.hgrid{grid-template-columns:1fr;text-align:center}.hero-p{margin-inline:auto}.hbtns,.chips{justify-content:center}.hart{max-width:300px;order:-1}}
+</style>
+<section id="top">
+  <canvas id="fx" aria-hidden="true"></canvas>
+  <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+  <div class="wrap hgrid">
+    <div>
+      <h1 class="hero-t" id="heroTitle">Relax KG — <span>магазин для взрослых</span></h1>
+      <p class="hero-p" id="heroText">Деликатные товары для него, для неё и для двоих. Анонимная упаковка, быстрая доставка и консультация менеджера.</p>
+      <div class="hbtns">
+        <a class="btn" href="#catalog" data-i18n="hero_go">Перейти в каталог</a>
+        <a class="btn ghost" href="#cats" data-i18n="m_cats">Категории</a>
+      </div>
+      <div class="chips">
+        <span class="chip" data-i18n="chip1"><b>Анонимно</b> — упаковка без надписей</span>
+        <span class="chip" data-i18n="chip2"><b>18+</b> только для взрослых</span>
+      </div>
+    </div>
+    <div class="hart" id="hart" aria-hidden="true">
+      <svg class="ring" viewBox="0 0 300 300">
+        <defs><path id="circ" d="M150 150m-128 0a128 128 0 1 1 256 0a128 128 0 1 1-256 0"/></defs>
+        <text><textPath href="#circ">RELAX • KG • 18+ • DELICATE • RELAX • KG • 18+ •</textPath></text>
+      </svg>
+      <svg class="core" viewBox="0 0 64 64"><use href="#lotus"/></svg>
+      <span class="orb o1"></span><span class="orb o2"></span>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Бегущая строка ===== -->
+<style>
+.marq{overflow:hidden;background:linear-gradient(90deg,var(--p2),var(--pk));padding:14px 0;transform:rotate(-1.2deg);margin:-14px -10px 0;position:relative;z-index:2}
+.marq div{display:flex;gap:44px;width:max-content;animation:marq 26s linear infinite;font:700 15px var(--hf);white-space:nowrap}
+.marq span::after{content:"✦";margin-left:44px;opacity:.7}
+@keyframes marq{to{transform:translateX(-50%)}}
+</style>
+<div class="marq" aria-hidden="true"><div id="marq"></div></div>
+
+<!-- ===== Категории ===== -->
+<style>
+#cats{padding:90px 0 40px}
+.shd{display:flex;align-items:end;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:34px}
+.shd p{color:var(--mut);margin:10px 0 0;max-width:520px}
+.cgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.ccard{position:relative;min-height:320px;border-radius:28px;overflow:hidden;padding:26px;display:flex;flex-direction:column;justify-content:flex-end;text-decoration:none;border:1px solid var(--line);transform-style:preserve-3d;transition:transform .15s,box-shadow .3s;cursor:pointer}
+.ccard:hover{box-shadow:0 30px 60px -25px rgba(255,79,163,.6)}
+.ccard .art{position:absolute;inset:0;transition:transform .6s}
+.ccard:hover .art{transform:scale(1.07)}
+.ccard .art svg{width:100%;height:100%}
+.ccard h3{position:relative;font-size:28px}
+.ccard p{position:relative;margin:8px 0 0;color:#eadcff}
+.ccard .go{position:absolute;top:22px;right:22px;width:50px;height:50px;border-radius:50%;background:rgba(255,255,255,.16);display:grid;place-items:center;font-size:22px;transition:.3s}
+.ccard:hover .go{background:#fff;color:var(--p2);transform:rotate(-45deg)}
+.ccard .cnt{position:absolute;top:22px;left:22px;padding:6px 12px;border-radius:999px;background:rgba(0,0,0,.3);font-size:13px;font-weight:700}
+@media(max-width:860px){.cgrid{grid-template-columns:1fr}.ccard{min-height:220px}}
+</style>
+<section id="cats" class="wrap">
+  <div class="shd reveal">
+    <div><h2 data-i18n="m_cats">Категории</h2><p data-i18n="cats_p">Выберите раздел — каталог сразу покажет подходящие товары.</p></div>
+  </div>
+  <div class="cgrid" id="catGrid"></div>
+</section>
+
+<!-- ===== Каталог ===== -->
+<style>
+#catalog{padding:60px 0 40px}
+.tools{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:26px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;padding:6px;border-radius:999px;background:rgba(255,255,255,.04);border:1px solid var(--line)}
+.tab{min-height:42px;padding:0 18px;border-radius:999px;border:0;background:none;font-weight:700;color:var(--mut);transition:.25s}
+.tab.on{background:linear-gradient(120deg,var(--p),var(--pk));color:#fff}
+.tools input{flex:1 1 220px;width:auto;border-radius:999px}
+.tools select{flex:0 1 210px;width:auto;border-radius:999px}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:20px}
+@media(max-width:520px){.pgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
+.pc{position:relative;border-radius:var(--r);background:var(--card);border:1px solid var(--line);overflow:hidden;display:flex;flex-direction:column;transition:transform .15s,border-color .3s,box-shadow .3s;transform-style:preserve-3d}
+.pc:hover{border-color:rgba(255,79,163,.5);box-shadow:0 24px 50px -24px rgba(168,85,247,.8)}
+.pc .ph{aspect-ratio:1;overflow:hidden;cursor:pointer;background:var(--card2)}
+.pc .ph img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s}
+.pc:hover .ph img{transform:scale(1.08)}
+.pc .bd{position:absolute;top:12px;left:12px;padding:5px 11px;border-radius:999px;background:var(--pk);font-size:12px;font-weight:800}
+.pc .bd.new{background:var(--ok);color:#052e1d}
+.pc .in{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.pc .ct{font-size:12px;color:var(--mut)}
+.pc h3{font:700 16px/1.25 'Manrope',sans-serif;cursor:pointer}
+.pc .pr{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:8px;padding-top:8px}
+.pc .pr b{font:700 18px var(--hf)}
+.pc .pr s{color:var(--mut);font-size:13px;display:block}
+.add{width:46px;height:46px;border-radius:14px;border:0;flex:none;background:linear-gradient(120deg,var(--p),var(--pk));color:#fff;font-size:24px;line-height:1;transition:transform .2s}
+.add:hover{transform:scale(1.1) rotate(90deg)}
+.pc.out{opacity:.6}.pc.out .add{background:#555;pointer-events:none}
+.empty{padding:50px;text-align:center;color:var(--mut);border:1px dashed var(--line);border-radius:var(--r);grid-column:1/-1}
+@media(max-width:520px){.pc .in{padding:10px 12px 12px}.pc h3{font-size:14px}.pc .pr b{font-size:15px}.add{width:40px;height:40px}}
+</style>
+<section id="catalog" class="wrap">
+  <div class="shd reveal"><div><h2 id="catTitle">Каталог</h2><p data-i18n="cat_p">Нажмите на товар, чтобы прочитать описание. Плюс — добавить в корзину.</p></div></div>
+  <div class="tools">
+    <div class="tabs" id="tabs" role="tablist"></div>
+    <input id="q" type="search" placeholder="Поиск по товарам…" data-i18n-ph="search" aria-label="Поиск">
+    <select id="sort" aria-label="Сортировка">
+      <option value="pop" data-i18n="s_pop">Сначала популярные</option>
+      <option value="cheap" data-i18n="s_cheap">Сначала дешевле</option>
+      <option value="exp" data-i18n="s_exp">Сначала дороже</option>
+      <option value="new" data-i18n="s_new">Новинки</option>
+    </select>
+  </div>
+  <div class="pgrid" id="grid"></div>
+</section>
+
+<!-- ===== Как заказать ===== -->
+<style>
+#how{padding:80px 0}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;counter-reset:s}
+.st{padding:26px 22px;border-radius:var(--r);background:linear-gradient(160deg,var(--card2),var(--card));border:1px solid var(--line);position:relative;overflow:hidden}
+.st::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:52px;height:52px;border-radius:16px;background:linear-gradient(120deg,var(--p),var(--pk));font:800 22px var(--hf);margin-bottom:18px}
+.st h3{font-size:18px;margin-bottom:8px}
+.st p{margin:0;color:var(--mut);font-size:15px}
+@media(max-width:860px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:460px){.steps{grid-template-columns:1fr}}
+</style>
+<section id="how" class="wrap">
+  <div class="shd reveal"><div><h2 data-i18n="how_t">Как оформить заказ</h2><p data-i18n="how_p">Оплата картой на сайте не нужна — всё решается напрямую с менеджером.</p></div></div>
+  <div class="steps">
+    <div class="st reveal"><h3 data-i18n="st1t">Выберите товары</h3><p data-i18n="st1p">Добавьте понравившееся в корзину кнопкой «+».</p></div>
+    <div class="st reveal"><h3 data-i18n="st2t">Откройте корзину</h3><p data-i18n="st2p">Проверьте количество и укажите имя и телефон.</p></div>
+    <div class="st reveal"><h3 data-i18n="st3t">Отправьте менеджеру</h3><p data-i18n="st3p">Заказ уйдёт готовым сообщением в WhatsApp или Telegram.</p></div>
+    <div class="st reveal"><h3 data-i18n="st4t">Получите доставку</h3><p data-i18n="st4p">Менеджер подтвердит заказ, а курьер привезёт его в анонимной упаковке.</p></div>
+  </div>
+</section>
+
+<!-- ===== Подвал ===== -->
+<style>
+footer{background:#0c0416;border-top:1px solid var(--line);padding:50px 0 30px}
+.fgrid{display:grid;grid-template-columns:minmax(0,1.3fr) repeat(2,minmax(0,1fr));gap:30px}
+footer p{color:var(--mut);margin:12px 0 0}
+footer h3{font-size:15px;margin-bottom:12px}
+footer .fl{display:flex;flex-direction:column;gap:8px}
+footer .fl a,footer .fl span{color:var(--mut);text-decoration:none}
+footer .fl a:hover{color:#fff}
+.copy{margin-top:34px;padding-top:20px;border-top:1px solid var(--line);color:var(--mut);font-size:13px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+@media(max-width:760px){.fgrid{grid-template-columns:1fr}}
+</style>
+<footer id="contacts">
+  <div class="wrap">
+    <div class="fgrid">
+      <div>
+        <a class="logo" href="#top"><svg viewBox="0 0 64 64"><use href="#lotus"/></svg><b>Relax<i>KG</i></b></a>
+        <p data-i18n="f_p">Магазин деликатных товаров для взрослых. Анонимная упаковка и конфиденциальность каждого заказа.</p>
+      </div>
+      <div><h3 data-i18n="catalog">Каталог</h3><div class="fl" id="footCats"></div></div>
+      <div><h3 data-i18n="m_contacts">Контакты</h3><div class="fl" id="footContacts"></div></div>
+    </div>
+    <div class="copy"><span>© <span id="yr"></span> Relax KG. <span data-i18n="f_18">Только для лиц старше 18 лет.</span></span><span data-i18n="f_demo">Данные для примера — замените в админ-панели</span></div>
+  </div>
+</footer>
+
+<!-- ===== Карточка товара ===== -->
+<style>
+.modal{position:fixed;inset:0;z-index:70;display:grid;place-items:center;padding:16px;opacity:0;visibility:hidden;transition:.3s}
+.modal.on{opacity:1;visibility:visible}
+.modal .bg{position:absolute;inset:0;background:rgba(8,2,16,.7);backdrop-filter:blur(6px)}
+.mbox{position:relative;width:min(900px,100%);max-height:calc(100svh - 32px);overflow:auto;border-radius:28px;background:linear-gradient(160deg,#2a1150,#170829);border:1px solid var(--line);transform:translateY(30px) scale(.97);transition:.35s}
+.modal.on .mbox{transform:none}
+.mbox .xbtn{position:absolute;top:14px;right:14px;z-index:2;background:rgba(0,0,0,.4)}
+.pm{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.pm img{width:100%;height:100%;object-fit:cover;aspect-ratio:1;display:block}
+.pm .pi{padding:34px 30px;display:flex;flex-direction:column;gap:14px}
+.pm h3{font-size:26px}
+.pm .pd{color:#e2d4f5;white-space:pre-line}
+.pm .pp{font:800 30px var(--hf)}
+.pm .pp s{font:500 16px 'Manrope';color:var(--mut);margin-left:10px}
+.qty{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.qty button{width:44px;height:44px;border:0;background:rgba(255,255,255,.05);font-size:20px}
+.qty span{min-width:40px;text-align:center;font-weight:700}
+@media(max-width:700px){.pm{grid-template-columns:1fr}.pm .pi{padding:22px}}
+</style>
+<div class="modal" id="pModal" role="dialog" aria-modal="true" aria-label="Товар">
+  <div class="bg" data-close></div>
+  <div class="mbox"><button class="xbtn" data-close aria-label="Закрыть"><svg><use href="#i-x"/></svg></button><div id="pBody"></div></div>
+</div>
+
+<!-- ===== Корзина ===== -->
+<style>
+#cart{position:fixed;z-index:60;top:0;right:0;bottom:0;width:min(440px,100vw);background:linear-gradient(170deg,#25104a,#12061f 70%);border-left:1px solid var(--line);transform:translateX(102%);transition:transform .45s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column}
+#cart.on{transform:none}
+.chd{display:flex;align-items:center;justify-content:space-between;padding:18px 20px;border-bottom:1px solid var(--line)}
+.chd h3{font-size:20px}
+.cbody{flex:1;overflow-y:auto;padding:16px 20px}
+.ci{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);animation:slideIn .35s}
+@keyframes slideIn{from{opacity:0;transform:translateX(30px)}}
+.ci img{width:64px;height:64px;border-radius:14px;object-fit:cover}
+.ci h4{margin:0;font-size:15px;line-height:1.3}
+.ci small{color:var(--mut)}
+.ci .qty button{width:34px;height:34px;font-size:16px}
+.ci .qty span{min-width:28px}
+.ci .rm{background:none;border:0;color:var(--mut);font-size:13px;padding:6px 0;text-decoration:underline}
+.cfoot{padding:16px 20px 20px;border-top:1px solid var(--line);background:rgba(0,0,0,.2)}
+.tot{display:flex;justify-content:space-between;align-items:center;font-weight:700;margin-bottom:6px}
+.tot b{font:800 24px var(--hf)}
+.cf2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.cf2 .btn{padding:0 12px}
+.cf2 svg{width:22px;height:22px}
+.wa{background:linear-gradient(120deg,#16a34a,#22c55e)!important;box-shadow:0 10px 30px -10px rgba(34,197,94,.7)!important}
+.tg{background:linear-gradient(120deg,#0284c7,#38bdf8)!important;box-shadow:0 10px 30px -10px rgba(56,189,248,.7)!important}
+.note{font-size:13px;color:var(--mut);margin:10px 0 0;text-align:center}
+.cempty{text-align:center;padding:50px 10px;color:var(--mut)}
+.cempty svg{width:90px;height:90px;opacity:.7;margin-bottom:10px}
+.linkb{background:none;border:0;color:var(--mut);text-decoration:underline;font-size:14px;padding:8px 0}
+.linkb.back{text-decoration:none;color:#fff;font-weight:700;font-size:15px;min-height:44px}
+#checkout{animation:slideIn .35s}
+#checkout .sum{padding:12px 16px;border-radius:16px;background:rgba(255,255,255,.06);border:1px solid var(--line);margin:4px 0 6px}
+#checkout .sum span{color:var(--mut);font-weight:600}
+#checkout .sum b{font-size:20px;white-space:nowrap}
+#checkout .cf2{position:sticky;bottom:-16px;padding:14px 0 16px;margin-top:16px;background:linear-gradient(rgba(18,6,31,0),#170a2b 35%)}
+</style>
+<aside id="cart" aria-label="Корзина" aria-hidden="true">
+  <div class="chd"><h3 data-i18n="cart">Корзина</h3><button class="xbtn" id="cartClose" aria-label="Закрыть корзину"><svg><use href="#i-x"/></svg></button></div>
+  <div class="cbody" id="cartBody"></div>
+  <div class="cfoot" id="cartFoot">
+    <div class="tot"><span data-i18n="total">Итого:</span><b id="cartTotal">0 сом</b></div>
+    <button class="btn" id="toCheckout" style="width:100%;margin-top:12px" data-i18n="checkout">Оформить заказ</button>
+    <div style="text-align:center;margin-top:6px"><button class="linkb" id="clearCart" data-i18n="clear">Очистить корзину</button></div>
+  </div>
+  <div class="cbody" id="checkout" hidden>
+    <button class="linkb back" id="backToCart" data-i18n="back">← Назад к товарам</button>
+    <div class="tot sum"><span id="coSum"></span><b id="coTotal"></b></div>
+    <form id="orderForm" autocomplete="on">
+      <label for="oName" data-i18n="l_name">Ваше имя *</label><input id="oName" name="name" required placeholder="Например, Айгерим" data-i18n-ph="ph_name">
+      <label for="oPhone" data-i18n="l_phone">Телефон *</label><input id="oPhone" name="tel" type="tel" required placeholder="+996 …">
+      <label for="oAddr" data-i18n="l_addr">Адрес доставки</label><input id="oAddr" name="address" placeholder="Город, улица, дом" data-i18n-ph="ph_addr">
+      <label for="oNote" data-i18n="l_note">Комментарий</label><input id="oNote" name="comment" placeholder="Удобное время, пожелания" data-i18n-ph="ph_note">
+    </form>
+    <div class="cf2">
+      <a class="btn wa" id="sendWa" href="#" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>WhatsApp</a>
+      <a class="btn tg" id="sendTg" href="#" target="_blank" rel="noopener"><svg><use href="#i-tg"/></svg>Telegram</a>
+    </div>
+    <p class="note" data-i18n="note">Заказ откроется готовым сообщением для менеджера. Оплата — после подтверждения.</p>
+    <div style="text-align:center"><button class="linkb" id="copyOrder" data-i18n="copy">Скопировать текст заказа</button></div>
+  </div>
+</aside>
+
+<!-- ===== Вход в админ-панель ===== -->
+<style>
+.lbox{position:relative;width:min(400px,100%);padding:32px 28px;border-radius:28px;background:linear-gradient(160deg,#2a1150,#170829);border:1px solid var(--line);text-align:center;transform:translateY(30px);transition:.35s}
+.modal.on .lbox{transform:none}
+.lbox svg.lg{width:70px;height:70px}
+.lbox h3{font-size:22px;margin:10px 0 4px}
+.lbox p{color:var(--mut);margin:0 0 10px;font-size:14px}
+.lbox form{text-align:left}
+.lbox .btn{width:100%;margin-top:18px}
+.err{color:#fda4af;font-size:14px;min-height:20px;margin-top:8px}
+.shake{animation:shake .4s}
+@keyframes shake{25%{transform:translateX(-10px)}75%{transform:translateX(10px)}}
+</style>
+<div class="modal" id="loginModal" role="dialog" aria-modal="true" aria-labelledby="lgT">
+  <div class="bg" data-close></div>
+  <div class="lbox" id="lbox">
+    <button class="xbtn" data-close aria-label="Закрыть" style="position:absolute;top:12px;right:12px"><svg><use href="#i-x"/></svg></button>
+    <svg class="lg" viewBox="0 0 64 64"><use href="#lotus"/></svg>
+    <h3 id="lgT">Админ-панель</h3>
+    <p>Вход только для владельца магазина</p>
+    <form id="loginForm">
+      <label for="lgUser">Логин</label><input id="lgUser" autocomplete="username" inputmode="numeric">
+      <label for="lgPass">Пароль</label><input id="lgPass" type="password" autocomplete="current-password" inputmode="numeric">
+      <div class="err" id="lgErr"></div>
+      <button class="btn" type="submit">Войти</button>
+    </form>
+  </div>
+</div>
+
+<!-- ===== Админ-панель ===== -->
+<style>
+#admin{position:fixed;inset:0;z-index:80;background:var(--bg);overflow-y:auto;opacity:0;visibility:hidden;transition:.3s}
+#admin.on{opacity:1;visibility:visible}
+.ahd{position:sticky;top:0;z-index:2;background:rgba(18,6,31,.9);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.ahd .wrap{display:flex;align-items:center;gap:12px;height:70px}
+.ahd h2{font-size:18px}
+.ahd .sp{margin-left:auto;display:flex;gap:8px}
+.atabs{display:flex;gap:8px;margin:24px 0}
+.agrid{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:24px;align-items:start;padding-bottom:60px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px}
+.panel h3{font-size:18px;margin-bottom:6px}
+.prev{display:grid;grid-template-columns:110px minmax(0,1fr);gap:14px;align-items:center;margin-top:6px}
+.prev img{width:110px;height:110px;border-radius:16px;object-fit:cover;border:1px solid var(--line)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.chk{display:flex;align-items:center;gap:10px;margin-top:14px;color:var(--ink)}
+.chk input{width:22px;height:22px;min-height:0}
+.arow{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:14px;align-items:center;padding:12px;border-radius:16px;border:1px solid var(--line);background:rgba(255,255,255,.03);margin-bottom:10px}
+.arow img{width:64px;height:64px;border-radius:12px;object-fit:cover}
+.arow h4{margin:0;font-size:15px}
+.arow small{color:var(--mut)}
+.arow .ab{display:flex;gap:6px}
+.arow .ab button{min-height:40px;padding:0 12px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.05);font-size:14px}
+.arow .ab .del{color:#fda4af}
+.arow.editing{border-color:var(--pk);background:rgba(255,79,163,.08)}
+.afilter{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.afilter input{flex:1 1 200px;width:auto}
+.afilter select{flex:0 1 180px;width:auto}
+.hint{font-size:13px;color:var(--mut);margin-top:8px}
+@media(max-width:900px){.agrid{grid-template-columns:1fr}}
+@media(max-width:480px){.arow{grid-template-columns:52px minmax(0,1fr)}.arow img{width:52px;height:52px}.arow .ab{grid-column:1/-1}}
+</style>
+<section id="admin" aria-label="Админ-панель" aria-hidden="true">
+  <div class="ahd"><div class="wrap">
+    <a class="logo" href="#" id="adminLogo"><svg viewBox="0 0 64 64"><use href="#lotus"/></svg></a>
+    <h2>Админ-панель</h2>
+    <div class="sp"><button class="btn sm ghost" id="adminToSite">На сайт</button><button class="btn sm ghost" id="logout">Выйти</button></div>
+  </div></div>
+  <div class="wrap">
+    <div class="atabs tabs" style="display:inline-flex">
+      <button class="tab on" data-at="products">Товары</button>
+      <button class="tab" data-at="settings">Настройки</button>
+    </div>
+
+    <div class="agrid" id="atProducts">
+      <form class="panel" id="pForm">
+        <h3 id="pfTitle">Новый товар</h3>
+        <label for="fName">Название *</label><input id="fName" required>
+        <label for="fNameKy">Название на кыргызском</label><input id="fNameKy" placeholder="Если пусто — покажется русское">
+        <div class="two">
+          <div><label for="fCat">Категория</label><select id="fCat"></select></div>
+          <div><label for="fBadge">Метка</label><select id="fBadge"><option value="">Без метки</option><option>Хит</option><option>Новинка</option><option>Скидка</option></select></div>
+        </div>
+        <div class="two">
+          <div><label for="fPrice">Цена, сом *</label><input id="fPrice" type="number" min="0" required></div>
+          <div><label for="fOld">Старая цена</label><input id="fOld" type="number" min="0" placeholder="для скидки"></div>
+        </div>
+        <label for="fDesc">Описание</label><textarea id="fDesc" rows="5"></textarea>
+        <label for="fDescKy">Описание на кыргызском</label><textarea id="fDescKy" rows="4" placeholder="Если пусто — покажется русское"></textarea>
+        <label for="fImg">Картинка</label>
+        <div class="prev"><img id="fPrev" alt="Предпросмотр"><div><input id="fImg" type="file" accept="image/*"><button type="button" class="linkb" id="fImgReset">Убрать картинку</button></div></div>
+        <div class="hint" id="fImgInfo"></div>
+        <label class="chk"><input type="checkbox" id="fStock" checked> Есть в наличии</label>
+        <div style="display:flex;gap:10px;margin-top:18px;flex-wrap:wrap">
+          <button class="btn" type="submit" id="fSave">Добавить товар</button>
+          <button class="btn ghost" type="button" id="fCancel" hidden>Отмена</button>
+        </div>
+        <p class="hint">Фото сжимается автоматически: до 1000 px по большей стороне и примерно до 150 КБ (WebP или JPEG). Можно загружать фото прямо с телефона.</p>
+      </form>
+      <div class="panel">
+        <h3>Все товары <small id="aCount" style="color:var(--mut);font:500 14px Manrope"></small></h3>
+        <div class="afilter" style="margin-top:12px"><input id="aQ" type="search" placeholder="Найти товар"><select id="aCat"></select></div>
+        <div id="aList"></div>
+      </div>
+    </div>
+
+    <div class="agrid" id="atSettings" hidden>
+      <form class="panel" id="sForm">
+        <h3>Связь с менеджером</h3>
+        <label for="sWa">Номер WhatsApp (только цифры)</label><input id="sWa" inputmode="numeric" placeholder="996700123456">
+        <label for="sTg">Telegram менеджера (без @)</label><input id="sTg" placeholder="relaxkg_manager">
+        <label for="sPhone">Телефон на сайте</label><input id="sPhone" placeholder="+996 700 123 456">
+        <label for="sAddr">Город / адрес</label><input id="sAddr">
+        <label for="sInsta">Instagram (без @)</label><input id="sInsta">
+        <h3 style="margin-top:24px">Главный экран</h3>
+        <label for="sHT">Заголовок</label><input id="sHT">
+        <label for="sHX">Текст под заголовком</label><textarea id="sHX" rows="3"></textarea>
+        <label for="sMq">Бегущая строка (через запятую)</label><input id="sMq">
+        <h3 style="margin-top:24px">Главный экран — на кыргызском</h3>
+        <label for="sHTk">Заголовок</label><input id="sHTk">
+        <label for="sHXk">Текст под заголовком</label><textarea id="sHXk" rows="3"></textarea>
+        <label for="sMqk">Бегущая строка (через запятую)</label><input id="sMqk">
+        <button class="btn" type="submit" style="margin-top:18px">Сохранить настройки</button>
+      </form>
+      <div class="panel">
+        <h3>Резервная копия</h3>
+        <p class="hint">Скопируйте данные магазина (товары и настройки), чтобы сохранить их на всякий случай. «Загрузить из поля» добавит или обновит товары в базе.</p>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin:14px 0"><button class="btn sm" id="bkCopy" type="button">Скопировать данные</button><button class="btn sm ghost" id="bkLoad" type="button">Загрузить из поля</button></div>
+        <textarea id="bkText" rows="7" placeholder="Сюда можно вставить скопированные данные и нажать «Загрузить из поля»"></textarea>
+        <h3 style="margin-top:24px">Демо-товары</h3>
+        <p class="hint">Добавит в базу 12 примерных товаров. Ваши товары не удаляются, ненужные примеры потом можно удалить из списка.</p>
+        <button class="btn sm ghost" id="resetAll" type="button" style="margin-top:12px">Загрузить демо-товары в базу</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Уведомление и диалог ===== -->
+<style>
+#toast{position:fixed;left:50%;bottom:24px;z-index:120;transform:translate(-50%,120px);padding:14px 20px;border-radius:16px;background:#fff;color:#2e1065;font-weight:700;box-shadow:0 20px 50px -10px rgba(0,0,0,.6);transition:transform .4s cubic-bezier(.2,.9,.3,1.3);max-width:calc(100vw - 32px);text-align:center}
+#toast.on{transform:translate(-50%,0)}
+#confirmModal{z-index:130}
+.cbox{position:relative;width:min(380px,100%);padding:26px;border-radius:24px;background:#22103a;border:1px solid var(--line);text-align:center}
+.cbox p{margin:0 0 18px;font-weight:600}
+.cbox div{display:flex;gap:10px;justify-content:center}
+.fly{position:fixed;z-index:110;width:22px;height:22px;border-radius:50%;background:radial-gradient(circle,#fff,var(--pk));box-shadow:0 0 20px var(--pk);pointer-events:none}
+</style>
+<div id="toast" role="status" aria-live="polite"></div>
+<div class="modal" id="confirmModal" role="alertdialog" aria-modal="true">
+  <div class="bg"></div>
+  <div class="cbox"><p id="cfText"></p><div><button class="btn sm ghost" id="cfNo" data-i18n="cancel">Отмена</button><button class="btn sm" id="cfYes" data-i18n="yes">Да</button></div></div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js"></script>
+<script>
+{
+/* ---------- Хранилище ---------- */
+const KEY = {p:'relaxkg_cache_products_v2', s:'relaxkg_cache_settings_v2', c:'relaxkg_cart_v1', age:'relaxkg_age_ok', adm:'relaxkg_admin'};
+const LS = {
+  get(k, d){ try{ const v = localStorage.getItem(k); return v ? JSON.parse(v) : d }catch(e){ return d } },
+  set(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); return true }catch(e){ toast('Не хватает места для сохранения. Загрузите картинку поменьше.'); return false } }
+};
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money = n => (Math.round(+n||0)).toLocaleString('ru-RU') + ' сом';
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- Языки: русский / кыргызский ---------- */
+const T = {
+ru:{gate_t:'Вам уже есть 18 лет?',gate_p:'Сайт Relax KG содержит товары для взрослых. Подтвердите, пожалуйста, свой возраст.',gate_yes:'Да, мне 18+',gate_no:'Нет, уйти',
+c_men:'Мужское',c_women:'Женское',c_couple:'Для двоих',nav_how:'Как заказать',m_menu:'Меню',m_home:'Главная',m_all:'Весь каталог',m_cats:'Категории',m_info:'Информация',m_contacts:'Контакты',
+hero_go:'Перейти в каталог',chip1:'<b>Анонимно</b> — упаковка без надписей',chip2:'<b>18+</b> только для взрослых',
+cats_p:'Выберите раздел — каталог сразу покажет подходящие товары.',cat_p:'Нажмите на товар, чтобы прочитать описание. Плюс — добавить в корзину.',search:'Поиск по товарам…',
+s_pop:'Сначала популярные',s_cheap:'Сначала дешевле',s_exp:'Сначала дороже',s_new:'Новинки',
+how_t:'Как оформить заказ',how_p:'Оплата картой на сайте не нужна — всё решается напрямую с менеджером.',
+st1t:'Выберите товары',st1p:'Добавьте понравившееся в корзину кнопкой «+».',st2t:'Откройте корзину',st2p:'Проверьте количество и укажите имя и телефон.',
+st3t:'Отправьте менеджеру',st3p:'Заказ уйдёт готовым сообщением в WhatsApp или Telegram.',st4t:'Получите доставку',st4p:'Менеджер подтвердит заказ, а курьер привезёт его в анонимной упаковке.',
+f_p:'Магазин деликатных товаров для взрослых. Анонимная упаковка и конфиденциальность каждого заказа.',catalog:'Каталог',f_18:'Только для лиц старше 18 лет.',f_demo:'Данные для примера — замените в админ-панели',
+cart:'Корзина',checkout:'Оформить заказ',back:'← Назад к товарам',co_sum:'Товаров',total:'Итого:',l_name:'Ваше имя *',ph_name:'Например, Айгерим',l_phone:'Телефон *',l_addr:'Адрес доставки',ph_addr:'Город, улица, дом',l_note:'Комментарий',ph_note:'Удобное время, пожелания',
+note:'Заказ откроется готовым сообщением для менеджера. Оплата — после подтверждения.',copy:'Скопировать текст заказа',clear:'Очистить корзину',cancel:'Отмена',yes:'Да',
+items:'товаров',all:'Все',out:'нет в наличии',to_cart:'В корзину',nothing:'Ничего не нашлось. Попробуйте другой запрос или категорию.',loading:'Загружаем товары…',soon:'Товары скоро появятся.',
+no_desc:'Описание скоро появится. Уточните детали у менеджера.',out_long:'Сейчас нет в наличии — спросите менеджера о поступлении.',pm_note:'Анонимная упаковка · Оплата после подтверждения менеджером',
+added:'Добавлено в корзину',rm:'Удалить',empty_cart:'Корзина пока пуста.<br>Загляните в каталог — там много интересного.',to_catalog:'В каталог',clear_q:'Очистить корзину?',
+fill:'Заполните имя и телефон',wa_open:'Открываем WhatsApp менеджера…',tg_ok:'Текст заказа скопирован — вставьте его в чат с менеджером',tg_fail:'Откройте чат и нажмите «Скопировать текст заказа»',
+copied:'Текст заказа скопирован',copy_fail:'Не получилось скопировать',
+o_hello:'Здравствуйте! Хочу оформить заказ в Relax KG:',o_total:'Итого',o_name:'Имя',o_phone:'Телефон',o_addr:'Адрес',o_note:'Комментарий',
+b_hit:'Хит',b_new:'Новинка',b_sale:'Скидка'},
+ky:{gate_t:'Сизге 18 жаш толдубу?',gate_p:'Relax KG сайтында чоңдор үчүн товарлар бар. Жашыңызды ырастаңыз.',gate_yes:'Ооба, мага 18+',gate_no:'Жок, чыгуу',
+c_men:'Эркектерге',c_women:'Аялдарга',c_couple:'Экөөңөргө',nav_how:'Кантип буйрутма берүү',m_menu:'Меню',m_home:'Башкы бет',m_all:'Бардык каталог',m_cats:'Категориялар',m_info:'Маалымат',m_contacts:'Байланыш',
+hero_go:'Каталогго өтүү',chip1:'<b>Анонимдүү</b> — жазуусуз таңгак',chip2:'<b>18+</b> чоңдор үчүн гана',
+cats_p:'Бөлүмдү тандаңыз — каталог дароо ылайыктуу товарларды көрсөтөт.',cat_p:'Сүрөттөмөсүн окуу үчүн товарды басыңыз. Плюс — себетке кошуу.',search:'Товарлардан издөө…',
+s_pop:'Адегенде популярдуулар',s_cheap:'Адегенде арзаныраактар',s_exp:'Адегенде кымбатыраактар',s_new:'Жаңылар',
+how_t:'Буйрутманы кантип берүү керек',how_p:'Сайтта карта менен төлөөнүн кереги жок — баары менеджер менен түз чечилет.',
+st1t:'Товарларды тандаңыз',st1p:'Жаккан товарды «+» баскычы менен себетке кошуңуз.',st2t:'Себетти ачыңыз',st2p:'Санын текшерип, атыңызды жана телефонуңузду жазыңыз.',
+st3t:'Менеджерге жөнөтүңүз',st3p:'Буйрутма WhatsApp же Telegram аркылуу даяр билдирүү болуп кетет.',st4t:'Жеткирүүнү алыңыз',st4p:'Менеджер буйрутманы ырастайт, курьер аны анонимдүү таңгакта алып келет.',
+f_p:'Чоңдор үчүн назик товарлар дүкөнү. Анонимдүү таңгак жана ар бир буйрутманын купуялуулугу.',catalog:'Каталог',f_18:'18 жаштан өткөндөр үчүн гана.',f_demo:'Мисал катары берилген маалымат — админ-панелден алмаштырыңыз',
+cart:'Себет',checkout:'Буйрутма берүү',back:'← Товарларга кайтуу',co_sum:'Товарлар',total:'Жалпы:',l_name:'Атыңыз *',ph_name:'Мисалы, Айгерим',l_phone:'Телефон *',l_addr:'Жеткирүү дареги',ph_addr:'Шаар, көчө, үй',l_note:'Комментарий',ph_note:'Ыңгайлуу убакыт, каалоолор',
+note:'Буйрутма менеджерге даяр билдирүү болуп ачылат. Төлөм — ырастагандан кийин.',copy:'Буйрутманын текстин көчүрүү',clear:'Себетти тазалоо',cancel:'Жокко чыгаруу',yes:'Ооба',
+items:'товар',all:'Баары',out:'азыр жок',to_cart:'Себетке',nothing:'Эч нерсе табылган жок. Башка сөз же категория менен издеп көрүңүз.',loading:'Товарлар жүктөлүүдө…',soon:'Товарлар жакында кошулат.',
+no_desc:'Сүрөттөмө жакында кошулат. Чоо-жайын менеджерден сураңыз.',out_long:'Азыр жок — качан келерин менеджерден сураңыз.',pm_note:'Анонимдүү таңгак · Төлөм менеджер ырастагандан кийин',
+added:'Себетке кошулду',rm:'Өчүрүү',empty_cart:'Себет азырынча бош.<br>Каталогду карап көрүңүз — кызыктуу нерселер көп.',to_catalog:'Каталогго',clear_q:'Себетти тазалайлыбы?',
+fill:'Атыңызды жана телефонуңузду жазыңыз',wa_open:'Менеджердин WhatsApp\'ы ачылууда…',tg_ok:'Буйрутманын тексти көчүрүлдү — аны менеджер менен чатка коюңуз',tg_fail:'Чатты ачып, «Буйрутманын текстин көчүрүү» баскычын басыңыз',
+copied:'Буйрутманын тексти көчүрүлдү',copy_fail:'Көчүрүү мүмкүн болбоду',
+o_hello:'Саламатсызбы! Relax KG дүкөнүнөн буйрутма бергим келет:',o_total:'Жалпы',o_name:'Аты',o_phone:'Телефон',o_addr:'Дареги',o_note:'Комментарий',
+b_hit:'Хит',b_new:'Жаңы',b_sale:'Арзандатуу'}
+};
+let lang = LS.get('relaxkg_lang', 'ru') === 'ky' ? 'ky' : 'ru';
+const t = k => (T[lang] && T[lang][k]) ?? T.ru[k] ?? k;
+const cn = c => (lang === 'ky' && c.nameKy) || c.name;
+const pn = p => (lang === 'ky' && p.nameKy) || p.name;
+const pd = p => (lang === 'ky' && p.descKy) || p.desc || '';
+const bn = b => ({'Хит':t('b_hit'), 'Новинка':t('b_new'), 'Скидка':t('b_sale')}[b] || b);
+
+/* ---------- Категории ---------- */
+const CATS = [
+  {id:'men',    name:'Мужское',   nameKy:'Эркектерге', text:'Для уверенности и новых ощущений', textKy:'Ишеним жана жаңы сезимдер үчүн', hue:265, color:'#4c1d95'},
+  {id:'women',  name:'Женское',   nameKy:'Аялдарга',   text:'Нежность, забота и удовольствие',  textKy:'Назиктик, камкордук жана ырахат',  hue:320, color:'#9d174d'},
+  {id:'couple', name:'Для двоих', nameKy:'Экөөңөргө',  text:'Игры и наборы для пары',           textKy:'Жубайлар үчүн оюндар жана топтомдор', hue:290, color:'#6b21a8'}
+];
+const catName = id => { const c = CATS.find(c => c.id === id); return c ? cn(c) : '' };
+const ctext = c => (lang === 'ky' && c.textKy) || c.text;
+
+/* ---------- Абстрактные картинки-заглушки ---------- */
+const SHAPES = {
+  heart:'M300 460C160 370 120 295 155 228c36-68 115-60 145 0 30-60 109-68 145 0 35 67-5 142-145 232Z',
+  drop:'M300 130c62 98 120 168 120 240a120 120 0 0 1-240 0c0-72 58-142 120-240Z',
+  flame:'M300 120c80 100 130 160 110 250-15 70-70 110-110 110-60 0-110-50-105-115 5-55 45-75 55-125 30 40 40 60 50 80 20-60 10-120 0-200Z',
+  moon:'M370 140a170 170 0 1 0 90 250 140 140 0 1 1-90-250Z',
+  gift:'M175 270h250v170H175zM160 220h280v55H160zM290 220h20v220h-20zM300 220c-40-60-100-40-80-10 15 20 80 10 80 10zm0 0c40-60 100-40 80-10-15 20-80 10-80 10z',
+  star:'M300 140l42 98 106 9-80 70 24 104-92-55-92 55 24-104-80-70 106-9z',
+  ring:'M300 160a140 140 0 1 0 .1 0Zm0 60a80 80 0 1 1-.1 0Z',
+  wave:'M150 330c50-80 100-80 150 0s100 80 150 0v110H150Z M150 260c50-80 100-80 150 0s100 80 150 0'
+};
+function art(hue, shape){
+  const h2 = (hue + 45) % 360;
+  const d = SHAPES[shape] || SHAPES.heart;
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600"><defs><radialGradient id="g" cx=".3" cy=".25" r="1"><stop offset="0" stop-color="hsl(${hue},85%,62%)"/><stop offset=".6" stop-color="hsl(${h2},70%,32%)"/><stop offset="1" stop-color="hsl(${hue},60%,12%)"/></radialGradient><linearGradient id="w" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="hsl(${h2},100%,88%)"/></linearGradient><filter id="b"><feGaussianBlur stdDeviation="40"/></filter></defs><rect width="600" height="600" fill="url(#g)"/><circle cx="470" cy="120" r="120" fill="hsl(${h2},90%,65%)" opacity=".5" filter="url(#b)"/><circle cx="110" cy="500" r="140" fill="hsl(${hue},90%,55%)" opacity=".45" filter="url(#b)"/><circle cx="300" cy="300" r="200" fill="none" stroke="#fff" stroke-opacity=".18" stroke-width="2"/><circle cx="300" cy="300" r="240" fill="none" stroke="#fff" stroke-opacity=".08" stroke-width="2"/><path d="${d}" fill="url(#w)" fill-opacity=".92" fill-rule="evenodd"/></svg>`;
+  return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+}
+const imgOf = p => p.img || art(p.hue ?? 280, p.shape || 'heart');
+
+/* ---------- Демо-данные ---------- */
+const DEMO = [
+  {cat:'women', name:'Массажное масло «Лаванда»', price:890, badge:'Хит', shape:'drop', hue:275, desc:'Ароматное масло для расслабляющего массажа. Легко распределяется, не оставляет липкости.\nОбъём: 100 мл.'},
+  {cat:'women', name:'Кружевной комплект «Velvet»', price:2490, old:2990, badge:'Скидка', shape:'heart', hue:330, desc:'Нежное кружево, мягкие швы, регулируемые бретели.\nРазмеры: S, M, L — уточните у менеджера.'},
+  {cat:'women', name:'Массажная свеча «Ваниль»', price:1190, badge:'Новинка', shape:'flame', hue:20, desc:'Свеча на основе соевого воска: растаявший воск превращается в тёплое массажное масло.'},
+  {cat:'women', name:'Персональный массажёр «Silk»', price:3990, shape:'moon', hue:305, desc:'Компактный, бесшумный, 10 режимов. Зарядка от USB, водонепроницаемый корпус.'},
+  {cat:'men', name:'Гель-лубрикант «Aqua»', price:690, badge:'Хит', shape:'drop', hue:200, desc:'Интимный гель на водной основе, гипоаллергенный, без запаха.\nОбъём: 75 мл.'},
+  {cat:'men', name:'Силиконовое кольцо «Power»', price:790, shape:'ring', hue:255, desc:'Эластичный медицинский силикон, удобная посадка. Легко моется.'},
+  {cat:'men', name:'Массажёр «Pulse»', price:3490, badge:'Новинка', shape:'wave', hue:240, desc:'Мужской массажёр с плавной регулировкой интенсивности. Работает до 2 часов от одной зарядки.'},
+  {cat:'men', name:'Парфюм с феромонами «Noir»', price:1590, shape:'star', hue:270, desc:'Тёплый древесный аромат с феромонами. Флакон 30 мл помещается в карман.'},
+  {cat:'couple', name:'Игра для пар «50 фантов»', price:990, badge:'Хит', shape:'star', hue:300, desc:'Карточная игра с заданиями разного уровня смелости — для романтического вечера.'},
+  {cat:'couple', name:'Набор «Романтический вечер»', price:4490, old:5200, badge:'Скидка', shape:'gift', hue:320, desc:'В набор входят массажная свеча, масло, шёлковая маска и игра с фантами. Красивая подарочная коробка.'},
+  {cat:'couple', name:'Маска и плюшевые наручники', price:1290, shape:'heart', hue:285, desc:'Мягкая атласная маска и наручники с плюшевым покрытием. Для лёгких ролевых игр.'},
+  {cat:'couple', name:'Вибро-набор для двоих «Duo»', price:5490, badge:'Новинка', shape:'moon', hue:295, desc:'Набор для пары с пультом управления. Силикон, 12 режимов, зарядка от USB.'}
+].map((p, i) => ({id:'p' + (i + 1), stock:true, created:i, pop:12 - i, ...p}));
+const DEMO_KY = [
+  ['«Лаванда» массаж майы', 'Эс алдыруучу массаж үчүн жыпар жыттуу май. Оңой жайылат, чаптанчаак из калтырбайт.\nКөлөмү: 100 мл.'],
+  ['«Velvet» кружева ич кийим топтому', 'Назик кружева, жумшак тигиштер, жөнгө салынуучу боолор.\nӨлчөмдөр: S, M, L — менеджерден тактаңыз.'],
+  ['«Ваниль» массаж шамы', 'Соя момунан жасалган шам: эриген мом жылуу массаж майына айланат.'],
+  ['«Silk» жеке массажёру', 'Кичинекей, үнсүз, 10 режим. USB аркылуу кубатталат, корпусу сууга чыдамдуу.'],
+  ['«Aqua» гель-лубриканты', 'Суу негизиндеги интимдик гель, гипоаллергендүү, жытсыз.\nКөлөмү: 75 мл.'],
+  ['«Power» силикон шакеги', 'Ийкемдүү медициналык силикон, ыңгайлуу кийилет. Оңой жуулат.'],
+  ['«Pulse» массажёру', 'Күчү акырындап жөнгө салынуучу эркектер массажёру. Бир кубаттоодон 2 саатка чейин иштейт.'],
+  ['«Noir» феромондуу атыр', 'Феромондору бар жылуу жыгач жыты. 30 мл флакон чөнтөккө батат.'],
+  ['Жубайлар үчүн «50 фант» оюну', 'Ар кандай деңгээлдеги тапшырмалары бар карта оюну — романтикалуу кеч үчүн.'],
+  ['«Романтикалуу кеч» топтому', 'Топтомдо массаж шамы, май, жибек маска жана фант оюну бар. Кооз белек кутусунда.'],
+  ['Маска жана плюш кишендер', 'Жумшак атлас маска жана плюш капталган кишендер. Жеңил ролдук оюндар үчүн.'],
+  ['Экөөңөр үчүн «Duo» вибро-топтому', 'Пульту бар жубайлар үчүн топтом. Силикон, 12 режим, USB аркылуу кубатталат.']
+];
+DEMO.forEach((p, i) => { p.nameKy = DEMO_KY[i][0]; p.descKy = DEMO_KY[i][1] });
+
+const DEF_SET = {
+  wa:'996557866818', tg:'vex_kgz', phone:'+996 557 866 818', addr:'Бишкек, Кыргызстан', insta:'relax.kg',
+  heroTitle:'Relax KG — магазин для взрослых',
+  heroText:'Деликатные товары для него, для неё и для двоих. Анонимная упаковка, быстрая доставка и консультация менеджера.',
+  marq:'Анонимная упаковка, Доставка по Бишкеку и регионам, Оригинальная продукция, Консультация менеджера, Только 18+',
+  heroTitleKy:'Relax KG — чоңдор үчүн дүкөн',
+  heroTextKy:'Эркектерге, аялдарга жана жубайларга арналган назик товарлар. Анонимдүү таңгак, тез жеткирүү жана менеджердин кеңеши.',
+  marqKy:'Анонимдүү таңгак, Бишкек жана аймактар боюнча жеткирүү, Оригиналдуу продукция, Менеджердин кеңеши, 18+ гана'
+};
+
+let products = LS.get(KEY.p, null);
+let loaded = Array.isArray(products);
+if (!loaded) products = [];
+let settings = {...DEF_SET, ...LS.get(KEY.s, {})};
+/* заменить старые номера-заглушки, если они уже были сохранены */
+if (settings.wa === '996700000000') settings.wa = DEF_SET.wa;
+if (settings.tg === 'relaxkg_manager') settings.tg = DEF_SET.tg;
+if (settings.phone === '+996 700 000 000') settings.phone = DEF_SET.phone;
+/* добавить кыргызские названия к уже сохранённым демо-товарам */
+products.forEach(p => { const d = DEMO.find(x => x.id === p.id && x.name === p.name); if (d && !p.nameKy){ p.nameKy = d.nameKy; if (!p.descKy && p.desc === d.desc) p.descKy = d.descKy } });
+let cart = LS.get(KEY.c, []);
+let filter = {cat:'all', q:'', sort:'pop'};
+
+/* ---------- Возрастной экран ---------- */
+const gate = $('#gate');
+if (LS.get(KEY.age, false)) gate.classList.add('hide');
+$('#gateYes').addEventListener('click', () => { LS.set(KEY.age, true); gate.classList.add('hide') });
+
+/* ---------- Уведомления и подтверждение ---------- */
+let tt;
+function toast(msg){ const t = $('#toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => t.classList.remove('on'), 2600) }
+function ask(text){
+  return new Promise(res => {
+    const m = $('#confirmModal'); $('#cfText').textContent = text; m.classList.add('on');
+    const done = v => { m.classList.remove('on'); $('#cfYes').onclick = $('#cfNo').onclick = null; res(v) };
+    $('#cfYes').onclick = () => done(true); $('#cfNo').onclick = () => done(false);
+  });
+}
+
+/* ---------- Открытие/закрытие панелей ---------- */
+const shade = $('#shade');
+function openPanel(el){ el.classList.add('on'); el.setAttribute('aria-hidden','false'); shade.classList.add('on'); document.body.style.overflow = 'hidden' }
+function closePanels(){ $$('#side,#cart').forEach(e => { e.classList.remove('on'); e.setAttribute('aria-hidden','true') }); shade.classList.remove('on'); $('#menuBtn').setAttribute('aria-expanded','false'); if (!$('#admin').classList.contains('on')) document.body.style.overflow = '' }
+$('#menuBtn').addEventListener('click', () => { openPanel($('#side')); $('#menuBtn').setAttribute('aria-expanded','true');
+  $$('#side .slink').forEach((a, i) => a.style.transitionDelay = (reduce ? 0 : 60 + i * 45) + 'ms') });
+$('#sideClose').addEventListener('click', closePanels);
+shade.addEventListener('click', closePanels);
+$('#side').addEventListener('click', e => { if (e.target.closest('a.slink')) closePanels() });
+$('#cartBtn').addEventListener('click', () => { renderCart(); cartStep(1); openPanel($('#cart')) });
+$('#cartClose').addEventListener('click', closePanels);
+$$('.modal').forEach(m => m.addEventListener('click', e => { if (e.target.closest('[data-close]')) m.classList.remove('on') }));
+addEventListener('keydown', e => { if (e.key === 'Escape'){ $$('.modal.on').forEach(m => m.classList.remove('on')); closePanels() } });
+
+/* ---------- Выбор категории из любых ссылок ---------- */
+document.addEventListener('click', e => {
+  const a = e.target.closest('[data-cat]');
+  if (!a) return;
+  setCat(a.dataset.cat);
+});
+function setCat(cat){ filter.cat = cat; renderTabs(); renderGrid(); }
+
+/* ---------- Настройки на сайте ---------- */
+function applySettings(){
+  const sv = k => (lang === 'ky' && settings[k + 'Ky']) || settings[k] || '';
+  const ht = sv('heroTitle');
+  const k = ht.indexOf('—');
+  $('#heroTitle').innerHTML = k > -1 ? esc(ht.slice(0, k + 1)) + ' <span>' + esc(ht.slice(k + 1).trim()) + '</span>' : '<span>' + esc(ht) + '</span>';
+  $('#heroText').textContent = sv('heroText');
+  const items = sv('marq').split(',').map(s => s.trim()).filter(Boolean);
+  const row = items.map(s => `<span>${esc(s)}</span>`).join('');
+  $('#marq').innerHTML = row + row + row + row;
+  const c = [];
+  if (settings.phone) c.push(`<a href="tel:${esc(settings.phone.replace(/[^\d+]/g,''))}">${esc(settings.phone)}</a>`);
+  if (settings.wa) c.push(`<a href="https://wa.me/${esc(settings.wa.replace(/\D/g,''))}" target="_blank" rel="noopener">WhatsApp</a>`);
+  if (settings.tg) c.push(`<a href="https://t.me/${esc(settings.tg.replace(/^@/,''))}" target="_blank" rel="noopener">Telegram: @${esc(settings.tg.replace(/^@/,''))}</a>`);
+  if (settings.insta) c.push(`<a href="https://instagram.com/${esc(settings.insta.replace(/^@/,''))}" target="_blank" rel="noopener">Instagram: @${esc(settings.insta.replace(/^@/,''))}</a>`);
+  if (settings.addr) c.push(`<span>${esc(settings.addr)}</span>`);
+  $('#footContacts').innerHTML = c.join('');
+}
+
+/* ---------- Категории на главной и в меню ---------- */
+function catArt(c){
+  const shape = {men:'wave', women:'heart', couple:'ring'}[c.id];
+  return `<img src="${art(c.hue, shape)}" alt="" style="width:100%;height:100%;object-fit:cover">`;
+}
+function renderCats(){
+  const count = id => products.filter(p => p.cat === id).length;
+  $('#catGrid').innerHTML = CATS.map((c, i) => `
+    <a class="ccard tilt reveal" href="#catalog" data-cat="${c.id}" style="transition-delay:${i * 90}ms">
+      <div class="art">${catArt(c)}</div>
+      <div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(10,3,20,.85),transparent 60%)"></div>
+      <span class="cnt">${count(c.id)} ${t('items')}</span><span class="go">→</span>
+      <h3>${cn(c)}</h3><p>${ctext(c)}</p>
+    </a>`).join('');
+  $('#sideCats').innerHTML = CATS.map(c => `<a class="slink" href="#catalog" data-cat="${c.id}"><span class="dot" style="background:${c.color}">${cn(c)[0]}</span>${cn(c)}<small>${count(c.id)}</small></a>`).join('');
+  $('#sAll').textContent = products.length;
+  $('#footCats').innerHTML = CATS.map(c => `<a href="#catalog" data-cat="${c.id}">${cn(c)}</a>`).join('');
+  observeReveal();
+}
+
+/* ---------- Каталог ---------- */
+function renderTabs(){
+  const all = [{id:'all', name:t('all')}, ...CATS];
+  $('#tabs').innerHTML = all.map(c => `<button class="tab${filter.cat === c.id ? ' on' : ''}" role="tab" aria-selected="${filter.cat === c.id}" data-tab="${c.id}">${cn(c)}</button>`).join('');
+  $('#catTitle').textContent = filter.cat === 'all' ? t('catalog') : catName(filter.cat);
+}
+$('#tabs').addEventListener('click', e => { const b = e.target.closest('[data-tab]'); if (b) setCat(b.dataset.tab) });
+$('#q').addEventListener('input', e => { filter.q = e.target.value.trim().toLowerCase(); renderGrid() });
+$('#sort').addEventListener('change', e => { filter.sort = e.target.value; renderGrid() });
+
+function cardHTML(p, i){
+  const bcls = p.badge === 'Новинка' ? ' new' : '';
+  return `<article class="pc tilt${p.stock ? '' : ' out'}" style="animation:slideUp .5s ${Math.min(i, 12) * 50}ms both">
+    <div class="ph" data-open="${esc(p.id)}"><img src="${imgOf(p)}" alt="${esc(pn(p))}" loading="lazy"></div>
+    ${p.badge ? `<span class="bd${bcls}">${esc(bn(p.badge))}</span>` : ''}
+    <div class="in">
+      <span class="ct">${esc(catName(p.cat))}${p.stock ? '' : ' · ' + t('out')}</span>
+      <h3 data-open="${esc(p.id)}">${esc(pn(p))}</h3>
+      <div class="pr"><div>${p.old ? `<s>${money(p.old)}</s>` : ''}<b>${money(p.price)}</b></div>
+      <button class="add" data-add="${esc(p.id)}" aria-label="${t('to_cart')}: ${esc(pn(p))}">+</button></div>
+    </div></article>`;
+}
+function renderGrid(){
+  let list = products.filter(p => (filter.cat === 'all' || p.cat === filter.cat) && (!filter.q || (p.name + ' ' + (p.nameKy || '') + ' ' + (p.desc || '') + ' ' + (p.descKy || '')).toLowerCase().includes(filter.q)));
+  const s = filter.sort;
+  list.sort((a, b) => s === 'cheap' ? a.price - b.price : s === 'exp' ? b.price - a.price : s === 'new' ? (b.created || 0) - (a.created || 0) : (b.pop || 0) - (a.pop || 0) || (b.stock - a.stock));
+  $('#grid').innerHTML = list.length ? list.map(cardHTML).join('') : '<div class="empty">' + t(!loaded ? 'loading' : !products.length ? 'soon' : 'nothing') + '</div>';
+}
+const st = document.createElement('style');
+st.textContent = '@keyframes slideUp{from{opacity:0;transform:translateY(24px)}}';
+document.head.appendChild(st);
+
+$('#grid').addEventListener('click', e => {
+  const add = e.target.closest('[data-add]'); if (add){ addToCart(add.dataset.add, 1, add); return }
+  const op = e.target.closest('[data-open]'); if (op) openProduct(op.dataset.open);
+});
+
+/* ---------- Карточка товара ---------- */
+let pmQty = 1;
+function openProduct(id){
+  const p = products.find(x => x.id === id); if (!p) return;
+  pmQty = 1;
+  $('#pBody').innerHTML = `<div class="pm"><img src="${imgOf(p)}" alt="${esc(pn(p))}">
+    <div class="pi"><span class="ct" style="color:var(--mut)">${esc(catName(p.cat))}${p.badge ? ' · ' + esc(bn(p.badge)) : ''}</span>
+    <h3>${esc(pn(p))}</h3>
+    <div class="pp">${money(p.price)}${p.old ? `<s>${money(p.old)}</s>` : ''}</div>
+    <div class="pd">${esc(pd(p) || t('no_desc'))}</div>
+    ${p.stock ? `<div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:auto">
+      <div class="qty"><button data-q="-1" aria-label="Меньше">−</button><span id="pmQ">1</span><button data-q="1" aria-label="Больше">+</button></div>
+      <button class="btn" id="pmAdd" style="flex:1">${t('to_cart')}</button></div>` : '<p style="color:#fda4af;font-weight:700">' + t('out_long') + '</p>'}
+    <p style="font-size:13px;color:var(--mut);margin:0">${t('pm_note')}</p></div></div>`;
+  $('#pModal').classList.add('on');
+  const body = $('#pBody');
+  body.querySelectorAll('[data-q]').forEach(b => b.onclick = () => { pmQty = Math.max(1, pmQty + +b.dataset.q); $('#pmQ').textContent = pmQty });
+  const ad = $('#pmAdd'); if (ad) ad.onclick = () => { addToCart(p.id, pmQty, ad); $('#pModal').classList.remove('on') };
+}
+
+/* ---------- Корзина ---------- */
+function saveCart(){ LS.set(KEY.c, cart); const n = cart.reduce((s, c) => s + c.qty, 0); $('#cartCount').textContent = n }
+function addToCart(id, qty, fromEl){
+  const p = products.find(x => x.id === id); if (!p || !p.stock) return;
+  const c = cart.find(x => x.id === id);
+  c ? c.qty += qty : cart.push({id, qty});
+  saveCart(); flyToCart(fromEl); toast(t('added') + ': ' + pn(p));
+}
+function flyToCart(el){
+  const cb = $('#cartBtn');
+  const bump = () => { cb.classList.remove('bump'); void cb.offsetWidth; cb.classList.add('bump') };
+  if (!el || reduce || !el.animate){ bump(); return }
+  const a = el.getBoundingClientRect(), b = cb.getBoundingClientRect();
+  const d = document.createElement('div'); d.className = 'fly';
+  d.style.left = (a.left + a.width / 2 - 11) + 'px'; d.style.top = (a.top + a.height / 2 - 11) + 'px';
+  document.body.appendChild(d);
+  const dx = b.left + b.width / 2 - (a.left + a.width / 2), dy = b.top + b.height / 2 - (a.top + a.height / 2);
+  d.animate([{transform:'translate(0,0) scale(1)'}, {transform:`translate(${dx * .5}px,${dy - 120}px) scale(1.4)`, offset:.5}, {transform:`translate(${dx}px,${dy}px) scale(.4)`, opacity:.6}], {duration:750, easing:'cubic-bezier(.5,0,.5,1)'}).onfinish = () => { d.remove(); bump() };
+}
+function cartItems(){ return cart.map(c => ({...c, p:products.find(p => p.id === c.id)})).filter(c => c.p) }
+function cartTotal(){ return cartItems().reduce((s, c) => s + c.p.price * c.qty, 0) }
+function renderCart(){
+  const items = cartItems();
+  $('#cartFoot').style.display = items.length ? '' : 'none';
+  $('#cartBody').innerHTML = items.length ? items.map(c => `
+    <div class="ci"><img src="${imgOf(c.p)}" alt="">
+      <div><h4>${esc(pn(c.p))}</h4><small>${money(c.p.price)} × ${c.qty} = <b style="color:#fff">${money(c.p.price * c.qty)}</b></small><br><button class="rm" data-rm="${esc(c.id)}">${t('rm')}</button></div>
+      <div class="qty"><button data-cq="-1" data-id="${esc(c.id)}" aria-label="Меньше">−</button><span>${c.qty}</span><button data-cq="1" data-id="${esc(c.id)}" aria-label="Больше">+</button></div>
+    </div>`).join('') : `<div class="cempty"><svg viewBox="0 0 64 64"><use href="#lotus"/></svg><p>${t('empty_cart')}</p><a class="btn sm" href="#catalog" id="toCat">${t('to_catalog')}</a></div>`;
+  $('#cartTotal').textContent = money(cartTotal());
+  const tc = $('#toCat'); if (tc) tc.onclick = closePanels;
+  if (!items.length) cartStep(1); else if (!$('#checkout').hidden) cartStep(2);
+}
+function cartStep(n){
+  const two = n === 2 && cartItems().length > 0;
+  $('#cartBody').hidden = two; $('#cartFoot').hidden = two; $('#checkout').hidden = !two;
+  if (two){
+    $('#coSum').textContent = t('co_sum') + ': ' + cart.reduce((s, c) => s + c.qty, 0);
+    $('#coTotal').textContent = money(cartTotal());
+  }
+}
+$('#toCheckout').addEventListener('click', () => { cartStep(2); $('#checkout').scrollTop = 0 });
+$('#backToCart').addEventListener('click', () => cartStep(1));
+$('#cartBody').addEventListener('click', e => {
+  const q = e.target.closest('[data-cq]');
+  if (q){ const c = cart.find(x => x.id === q.dataset.id); c.qty += +q.dataset.cq; if (c.qty < 1) cart = cart.filter(x => x !== c); saveCart(); renderCart(); return }
+  const r = e.target.closest('[data-rm]');
+  if (r){ cart = cart.filter(x => x.id !== r.dataset.rm); saveCart(); renderCart() }
+});
+$('#clearCart').addEventListener('click', async () => { if (await ask(t('clear_q'))){ cart = []; saveCart(); renderCart() } });
+
+function orderText(){
+  const items = cartItems();
+  const lines = items.map((c, i) => `${i + 1}. ${c.p.name} × ${c.qty} — ${money(c.p.price * c.qty)}`);
+  const v = id => $(id).value.trim();
+  return [t('o_hello'), '', ...lines, '', t('o_total') + ': ' + money(cartTotal()), '',
+    t('o_name') + ': ' + v('#oName'), t('o_phone') + ': ' + v('#oPhone'), v('#oAddr') ? t('o_addr') + ': ' + v('#oAddr') : '', v('#oNote') ? t('o_note') + ': ' + v('#oNote') : ''].filter((l, i, a) => l !== '' || a[i - 1] !== '').join('\n').trim();
+}
+function checkForm(){
+  for (const id of ['#oName', '#oPhone']){
+    const el = $(id);
+    if (!el.value.trim()){ el.focus(); el.classList.remove('shake'); void el.offsetWidth; el.classList.add('shake'); toast(t('fill')); return false }
+  }
+  return true;
+}
+async function copyText(t){ try{ await navigator.clipboard.writeText(t); return true }catch(e){ return false } }
+$('#sendWa').addEventListener('click', e => {
+  if (!cartItems().length || !checkForm()){ e.preventDefault(); return }
+  e.currentTarget.href = 'https://wa.me/' + (settings.wa || '').replace(/\D/g, '') + '?text=' + encodeURIComponent(orderText());
+  toast(t('wa_open'));
+});
+$('#sendTg').addEventListener('click', async e => {
+  if (!cartItems().length || !checkForm()){ e.preventDefault(); return }
+  e.currentTarget.href = 'https://t.me/' + (settings.tg || '').replace(/^@/, '');
+  const ok = await copyText(orderText());
+  toast(ok ? t('tg_ok') : t('tg_fail'));
+});
+$('#copyOrder').addEventListener('click', async () => { if (!checkForm()) return; toast(await copyText(orderText()) ? t('copied') : t('copy_fail')) });
+$('#orderForm').addEventListener('submit', e => e.preventDefault());
+
+/* ---------- Supabase ---------- */
+const SB_URL = 'https://iodeugclldfprbkvncci.supabase.co';
+const SB_KEY = 'sb_publishable_BLSYuIB8VjDSzWVSpEZUPA_LFdDt_Pj';
+const ADMIN_EMAIL = 'admin@relaxkg.kg';   // почта админа из Supabase → Authentication → Users
+const BUCKET = 'product-images';
+let sb = null, dbOK = false, session = null;
+try{ if (window.supabase) sb = window.supabase.createClient(SB_URL, SB_KEY, {auth:{persistSession:true, storageKey:'relaxkg_auth'}}) }catch(e){ sb = null }
+
+const fromRow = r => ({id:r.id, cat:r.cat, name:r.name, nameKy:r.name_ky || '', desc:r.description || '', descKy:r.description_ky || '',
+  price:r.price || 0, old:r.old_price || 0, badge:r.badge || '', stock:r.stock !== false, img:r.img || '', shape:r.shape || 'heart',
+  hue:r.hue ?? 280, pop:r.pop || 0, created:Date.parse(r.created_at) || 0});
+const toRow = p => ({id:p.id, cat:p.cat, name:p.name, name_ky:p.nameKy || '', description:p.desc || '', description_ky:p.descKy || '',
+  price:Math.round(+p.price || 0), old_price:Math.round(+p.old || 0), badge:p.badge || '', stock:!!p.stock, img:p.img || '',
+  shape:p.shape || 'heart', hue:Math.round(p.hue ?? 280), pop:Math.round(p.pop || 0)});
+
+async function loadFromDb(){
+  if (sb){
+    try{
+      const [pr, st] = await Promise.all([
+        sb.from('products').select('*').order('pop', {ascending:false}),
+        sb.from('settings').select('data').eq('id', 1).maybeSingle()
+      ]);
+      if (pr.error) throw pr.error;
+      products = pr.data.map(fromRow); dbOK = true;
+      if (!st.error && st.data && st.data.data) settings = {...DEF_SET, ...st.data.data};
+      LS.set(KEY.p, products); LS.set(KEY.s, settings);
+      cart = cart.filter(c => products.some(p => p.id === c.id));
+    }catch(e){ console.warn('Supabase недоступен:', e) }
+  }
+  if (!dbOK && !products.length) products = structuredClone(DEMO);
+  loaded = true;
+  refreshSite(); renderCart();
+  if ($('#admin').classList.contains('on')){ renderAdminList(); fillSettings() }
+}
+function dataToBlob(d){
+  const [head, b64] = d.split(','); const type = (head.match(/data:([^;]+)/) || [])[1] || 'image/jpeg';
+  const bin = atob(b64), u = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i);
+  return new Blob([u], {type});
+}
+async function uploadImg(id, dataUrl){
+  const blob = dataToBlob(dataUrl);
+  const ext = blob.type === 'image/webp' ? 'webp' : blob.type === 'image/png' ? 'png' : 'jpg';
+  const path = `${id}/${Date.now()}.${ext}`;
+  const {error} = await sb.storage.from(BUCKET).upload(path, blob, {contentType:blob.type, cacheControl:'31536000', upsert:false});
+  if (error) throw error;
+  return sb.storage.from(BUCKET).getPublicUrl(path).data.publicUrl;
+}
+function storagePath(url){ const k = '/object/public/' + BUCKET + '/', i = (url || '').indexOf(k); return i > -1 ? decodeURIComponent(url.slice(i + k.length)) : null }
+async function removeImg(url){ const path = storagePath(url); if (path && sb){ try{ await sb.storage.from(BUCKET).remove([path]) }catch(e){} } }
+async function saveProduct(p){
+  if (p.img && p.img.startsWith('data:')) p.img = await uploadImg(p.id, p.img);
+  const {data, error} = await sb.from('products').upsert(toRow(p)).select().single();
+  if (error) throw error;
+  return fromRow(data);
+}
+function canWrite(){
+  if (sb && dbOK && session) return true;
+  toast(!sb || !dbOK ? 'Нет связи с базой. Редактирование работает на опубликованном сайте.' : 'Войдите в админ-панель заново');
+  return false;
+}
+const errText = e => (e && e.message) ? e.message : 'неизвестная ошибка';
+
+/* ---------- Админ: вход через Supabase ---------- */
+const isAdmin = () => !!session;
+async function initAuth(){
+  if (!sb) return;
+  try{ const {data} = await sb.auth.getSession(); session = data.session }catch(e){}
+  sb.auth.onAuthStateChange((_e, s) => { session = s });
+}
+$('#adminOpen').addEventListener('click', () => { closePanels(); isAdmin() ? openAdmin() : ($('#loginModal').classList.add('on'), setTimeout(() => $('#lgUser').focus(), 200)) });
+$('#loginForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const fail = msg => { $('#lgErr').textContent = msg; const b = $('#lbox'); b.classList.remove('shake'); void b.offsetWidth; b.classList.add('shake') };
+  if (!sb){ fail('Нет связи с базой. Админ-панель работает на опубликованном сайте.'); return }
+  const u = $('#lgUser').value.trim(), pw = $('#lgPass').value;
+  const email = u.includes('@') ? u : (u === '353535' ? ADMIN_EMAIL : u);
+  const btn = $('#loginForm button[type=submit]'); btn.disabled = true; btn.textContent = 'Входим…';
+  try{
+    const {data, error} = await sb.auth.signInWithPassword({email, password:pw});
+    if (error) throw error;
+    session = data.session;
+    $('#lgErr').textContent = ''; $('#lgPass').value = ''; $('#loginModal').classList.remove('on'); openAdmin(); toast('Добро пожаловать в админ-панель');
+  }catch(err){
+    fail(/fetch|network|Failed/i.test(errText(err)) ? 'Нет связи с базой. Проверьте интернет.' : 'Неверный логин или пароль');
+  }
+  btn.disabled = false; btn.textContent = 'Войти';
+});
+function openAdmin(){ const a = $('#admin'); a.classList.add('on'); a.setAttribute('aria-hidden','false'); document.body.style.overflow = 'hidden'; fillSettings(); renderAdmin() }
+function closeAdmin(){ const a = $('#admin'); a.classList.remove('on'); a.setAttribute('aria-hidden','true'); document.body.style.overflow = ''; refreshSite() }
+$('#adminToSite').addEventListener('click', closeAdmin);
+$('#adminLogo').addEventListener('click', e => { e.preventDefault(); closeAdmin() });
+$('#logout').addEventListener('click', async () => { try{ if (sb) await sb.auth.signOut() }catch(_){} session = null; closeAdmin(); toast('Вы вышли из админ-панели') });
+$$('[data-at]').forEach(b => b.addEventListener('click', () => {
+  $$('[data-at]').forEach(x => x.classList.toggle('on', x === b));
+  $('#atProducts').hidden = b.dataset.at !== 'products'; $('#atSettings').hidden = b.dataset.at !== 'settings';
+}));
+
+/* ---------- Админ: товары ---------- */
+let editId = null, formImg = '';
+$('#fCat').innerHTML = CATS.map(c => `<option value="${c.id}">${c.name}</option>`).join('');
+$('#aCat').innerHTML = '<option value="all">Все категории</option>' + CATS.map(c => `<option value="${c.id}">${c.name}</option>`).join('');
+function previewDefault(){ return art(280, 'heart') }
+function resetForm(){
+  editId = null; formImg = ''; $('#pForm').reset(); $('#fStock').checked = true;
+  $('#fPrev').src = previewDefault(); $('#fImgInfo').textContent = ''; $('#pfTitle').textContent = 'Новый товар'; $('#fSave').textContent = 'Добавить товар'; $('#fCancel').hidden = true;
+  renderAdminList();
+}
+function editProduct(id){
+  const p = products.find(x => x.id === id); if (!p) return;
+  editId = id; formImg = p.img || '';
+  $('#fName').value = p.name; $('#fCat').value = p.cat; $('#fBadge').value = p.badge || ''; $('#fPrice').value = p.price; $('#fOld').value = p.old || '';
+  $('#fDesc').value = p.desc || ''; $('#fNameKy').value = p.nameKy || ''; $('#fDescKy').value = p.descKy || ''; $('#fStock').checked = !!p.stock; $('#fPrev').src = imgOf(p); $('#fImg').value = ''; $('#fImgInfo').textContent = !p.img ? '' : p.img.startsWith('data:') ? 'Текущее фото: ' + kb(dataSize(p.img)) : 'Фото хранится в базе';
+  $('#pfTitle').textContent = 'Редактирование'; $('#fSave').textContent = 'Сохранить изменения'; $('#fCancel').hidden = false;
+  renderAdminList(); $('#pForm').scrollIntoView({behavior: reduce ? 'auto' : 'smooth', block:'start'});
+}
+$('#fCancel').addEventListener('click', resetForm);
+$('#fImgReset').addEventListener('click', () => { formImg = ''; $('#fImg').value = ''; $('#fImgInfo').textContent = ''; const p = products.find(x => x.id === editId); $('#fPrev').src = p ? art(p.hue ?? 280, p.shape) : previewDefault() });
+/* ---------- Оптимизация фото: до 1000 px, WebP/JPEG, ~150 КБ ---------- */
+const IMG_MAX = 1000, IMG_TARGET = 150 * 1024;
+const kb = n => n >= 1048576 ? (n / 1048576).toFixed(1).replace('.', ',') + ' МБ' : Math.max(1, Math.round(n / 1024)) + ' КБ';
+const dataSize = d => Math.round((d.length - d.indexOf(',') - 1) * 3 / 4);
+const webpOK = (() => { try{ const c = document.createElement('canvas'); c.width = c.height = 1; return c.toDataURL('image/webp').startsWith('data:image/webp') }catch(e){ return false } })();
+async function loadBitmap(file){
+  if (self.createImageBitmap){ try{ return await createImageBitmap(file, {imageOrientation:'from-image'}) }catch(e){} }
+  return new Promise((res, rej) => {
+    const u = URL.createObjectURL(file), im = new Image();
+    im.onload = () => { URL.revokeObjectURL(u); res(im) };
+    im.onerror = () => { URL.revokeObjectURL(u); rej(new Error('img')) };
+    im.src = u;
+  });
+}
+async function compressImage(file){
+  const src = await loadBitmap(file);
+  const w0 = src.width, h0 = src.height, type = webpOK ? 'image/webp' : 'image/jpeg';
+  let scale = Math.min(1, IMG_MAX / Math.max(w0, h0)), q = .82, out = '', w = 0, h = 0;
+  for (let i = 0; i < 10; i++){
+    const c = document.createElement('canvas');
+    c.width = w = Math.max(1, Math.round(w0 * scale)); c.height = h = Math.max(1, Math.round(h0 * scale));
+    const g = c.getContext('2d');
+    if (type === 'image/jpeg'){ g.fillStyle = '#1b0a2e'; g.fillRect(0, 0, w, h) }
+    g.imageSmoothingQuality = 'high'; g.drawImage(src, 0, 0, w, h);
+    out = c.toDataURL(type, q);
+    if (dataSize(out) <= IMG_TARGET) break;
+    if (q > .62) q -= .1; else scale *= .8;
+  }
+  if (src.close) src.close();
+  return {data:out, w, h, fmt: type === 'image/webp' ? 'WebP' : 'JPEG'};
+}
+$('#fImg').addEventListener('change', async e => {
+  const f = e.target.files[0]; if (!f) return;
+  const info = $('#fImgInfo');
+  $('#fSave').disabled = true; info.textContent = 'Сжимаем фото…';
+  try{
+    const res = await compressImage(f);
+    formImg = res.data; $('#fPrev').src = formImg;
+    const after = dataSize(res.data);
+    info.innerHTML = `Было <b>${kb(f.size)}</b> → стало <b>${kb(after)}</b> · ${res.w}×${res.h}, ${res.fmt}` + (f.size > after ? ` · меньше на ${Math.round((1 - after / f.size) * 100)}%` : '');
+  }catch(err){
+    info.textContent = ''; $('#fImg').value = '';
+    toast('Не удалось открыть фото. Попробуйте JPG или PNG.');
+  }
+  $('#fSave').disabled = false;
+});
+$('#pForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const data = {name:$('#fName').value.trim(), cat:$('#fCat').value, badge:$('#fBadge').value, price:+$('#fPrice').value || 0,
+    old:+$('#fOld').value || 0, desc:$('#fDesc').value.trim(), nameKy:$('#fNameKy').value.trim(), descKy:$('#fDescKy').value.trim(), stock:$('#fStock').checked, img:formImg};
+  if (!data.name){ toast('Введите название'); return }
+  if (!canWrite()) return;
+  const btn = $('#fSave'), label = btn.textContent; btn.disabled = true; btn.textContent = 'Сохраняем…';
+  try{
+    if (editId){
+      const old = products.find(x => x.id === editId), oldImg = old.img;
+      const saved = await saveProduct({...old, ...data});
+      if (oldImg && oldImg !== saved.img) removeImg(oldImg);
+      Object.assign(old, saved);
+      toast('Изменения сохранены');
+    } else {
+      const shapes = Object.keys(SHAPES);
+      const saved = await saveProduct({id:'p' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
+        pop:Math.max(0, ...products.map(p => p.pop || 0)) + 1, hue:240 + Math.floor(Math.random() * 100),
+        shape:shapes[Math.floor(Math.random() * shapes.length)], ...data});
+      products.unshift(saved);
+      toast('Товар добавлен на сайт');
+    }
+    LS.set(KEY.p, products); btn.disabled = false; resetForm(); refreshSite();
+  }catch(err){
+    btn.disabled = false; btn.textContent = label;
+    toast('Не удалось сохранить: ' + errText(err));
+  }
+});
+function renderAdmin(){ resetForm() }
+function renderAdminList(){
+  const q = ($('#aQ').value || '').toLowerCase(), c = $('#aCat').value || 'all';
+  const list = products.filter(p => (c === 'all' || p.cat === c) && (!q || (p.name + ' ' + (p.nameKy || '')).toLowerCase().includes(q)));
+  $('#aCount').innerHTML = '(' + products.length + ') · ' + (dbOK ? '<span style="color:var(--ok)">база подключена</span>' : '<span style="color:#fda4af">нет связи с базой</span>');
+  $('#aList').innerHTML = list.length ? list.map(p => `
+    <div class="arow${p.id === editId ? ' editing' : ''}"><img src="${imgOf(p)}" alt="" loading="lazy">
+      <div><h4>${esc(p.name)}</h4><small>${esc(catName(p.cat))} · ${money(p.price)}${p.stock ? '' : ' · нет в наличии'}${p.badge ? ' · ' + esc(p.badge) : ''}</small></div>
+      <div class="ab"><button data-ed="${esc(p.id)}">Изменить</button><button data-tg="${esc(p.id)}">${p.stock ? 'Скрыть' : 'В наличии'}</button><button class="del" data-dl="${esc(p.id)}">Удалить</button></div>
+    </div>`).join('') : '<div class="empty">Товаров пока нет. Добавьте первый товар слева или загрузите демо-товары в «Настройках».</div>';
+}
+$('#aQ').addEventListener('input', renderAdminList);
+$('#aCat').addEventListener('change', renderAdminList);
+$('#aList').addEventListener('click', async e => {
+  const ed = e.target.closest('[data-ed]'); if (ed){ editProduct(ed.dataset.ed); return }
+  const tg = e.target.closest('[data-tg]');
+  if (tg){
+    if (!canWrite()) return;
+    const p = products.find(x => x.id === tg.dataset.tg); tg.disabled = true;
+    const {error} = await sb.from('products').update({stock:!p.stock}).eq('id', p.id);
+    if (error){ toast('Не удалось изменить: ' + errText(error)); tg.disabled = false; return }
+    p.stock = !p.stock; LS.set(KEY.p, products); renderAdminList(); refreshSite(); return;
+  }
+  const dl = e.target.closest('[data-dl]');
+  if (dl){
+    const p = products.find(x => x.id === dl.dataset.dl);
+    if (!(await ask('Удалить товар «' + p.name + '»?'))) return;
+    if (!canWrite()) return;
+    const {error} = await sb.from('products').delete().eq('id', p.id);
+    if (error){ toast('Не удалось удалить: ' + errText(error)); return }
+    removeImg(p.img);
+    products = products.filter(x => x !== p); cart = cart.filter(x => x.id !== p.id);
+    LS.set(KEY.p, products); saveCart(); if (editId === p.id) resetForm(); else renderAdminList(); refreshSite(); toast('Товар удалён');
+  }
+});
+
+/* ---------- Админ: настройки ---------- */
+const SMAP = {sWa:'wa', sTg:'tg', sPhone:'phone', sAddr:'addr', sInsta:'insta', sHT:'heroTitle', sHX:'heroText', sMq:'marq', sHTk:'heroTitleKy', sHXk:'heroTextKy', sMqk:'marqKy'};
+function fillSettings(){ for (const [id, k] of Object.entries(SMAP)) $('#' + id).value = settings[k] || '' }
+$('#sForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  if (!canWrite()) return;
+  const next = {...settings};
+  for (const [id, k] of Object.entries(SMAP)) next[k] = $('#' + id).value.trim();
+  next.wa = next.wa.replace(/\D/g, ''); next.tg = next.tg.replace(/^@/, ''); next.insta = next.insta.replace(/^@/, '');
+  const {error} = await sb.from('settings').upsert({id:1, data:next, updated_at:new Date().toISOString()});
+  if (error){ toast('Не удалось сохранить: ' + errText(error)); return }
+  settings = next; LS.set(KEY.s, settings); applySettings(); fillSettings(); toast('Настройки сохранены');
+});
+$('#bkCopy').addEventListener('click', async () => {
+  const txt = JSON.stringify({products, settings});
+  $('#bkText').value = txt;
+  toast(await copyText(txt) ? 'Данные скопированы' : 'Данные в поле ниже — скопируйте их вручную');
+});
+async function uploadMany(list){
+  let ok = 0;
+  for (const item of list){
+    try{
+      const saved = await saveProduct({...item});
+      const i = products.findIndex(x => x.id === saved.id);
+      i > -1 ? products[i] = saved : products.push(saved); ok++;
+      toast('Загружено ' + ok + ' из ' + list.length);
+    }catch(err){ toast('Ошибка на «' + item.name + '»: ' + errText(err)); break }
+  }
+  products.sort((a, b) => (b.pop || 0) - (a.pop || 0));
+  LS.set(KEY.p, products); resetForm(); refreshSite();
+  return ok;
+}
+$('#bkLoad').addEventListener('click', async () => {
+  let d; try{ d = JSON.parse($('#bkText').value) }catch(e){ toast('В поле не данные магазина'); return }
+  if (!Array.isArray(d.products)){ toast('В поле не данные магазина'); return }
+  if (!canWrite()) return;
+  if (!(await ask('Добавить или обновить в базе ' + d.products.length + ' товаров из поля?'))) return;
+  const ok = await uploadMany(d.products.filter(p => p && p.id && p.name && p.cat));
+  if (d.settings){
+    const next = {...DEF_SET, ...d.settings};
+    const {error} = await sb.from('settings').upsert({id:1, data:next, updated_at:new Date().toISOString()});
+    if (!error){ settings = next; LS.set(KEY.s, settings); fillSettings(); applySettings() }
+  }
+  toast('Готово: загружено товаров — ' + ok);
+});
+$('#resetAll').addEventListener('click', async () => {
+  if (!canWrite()) return;
+  if (!(await ask('Добавить в базу 12 демо-товаров?'))) return;
+  const ok = await uploadMany(structuredClone(DEMO));
+  toast('Демо-товары загружены: ' + ok);
+});
+
+/* ---------- Интерактив: волна на кнопках, 3D-наклон, появление ---------- */
+document.addEventListener('pointerdown', e => {
+  const b = e.target.closest('.btn,.add'); if (!b || reduce) return;
+  const r = b.getBoundingClientRect(), s = Math.max(r.width, r.height);
+  const sp = document.createElement('span'); sp.className = 'ripple';
+  sp.style.cssText = `width:${s}px;height:${s}px;left:${e.clientX - r.left - s / 2}px;top:${e.clientY - r.top - s / 2}px`;
+  b.appendChild(sp); setTimeout(() => sp.remove(), 650);
+});
+const fine = matchMedia('(pointer:fine)').matches;
+if (fine && !reduce){
+  document.addEventListener('pointermove', e => {
+    const t = e.target.closest('.tilt');
+    $$('.tilt.tilting').forEach(x => { if (x !== t){ x.style.transform = ''; x.classList.remove('tilting') } });
+    if (!t) return;
+    const r = t.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+    t.classList.add('tilting'); t.style.transform = `perspective(900px) rotateX(${-y * 8}deg) rotateY(${x * 10}deg) translateY(-4px)`;
+  });
+  const hart = $('#hart');
+  $('#top').addEventListener('pointermove', e => { const r = hart.getBoundingClientRect(); const x = (e.clientX - r.left - r.width / 2) / r.width, y = (e.clientY - r.top - r.height / 2) / r.height; hart.style.transform = `translate(${x * 24}px,${y * 24}px)` });
+}
+const io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target) } }), {threshold:.12});
+function observeReveal(){ $$('.reveal:not(.in)').forEach(el => io.observe(el)) }
+
+/* ---------- Интерактив: светящиеся частицы на главном экране ---------- */
+const cv = $('#fx'), ctx = cv.getContext('2d');
+let W = 0, H = 0, parts = [], mouse = {x:-999, y:-999}, raf = 0, visible = true;
+function sizeFx(){
+  const dpr = Math.min(2, devicePixelRatio || 1);
+  W = cv.clientWidth; H = cv.clientHeight; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  const n = Math.round(Math.min(90, W * H / 14000));
+  parts = Array.from({length:n}, () => ({x:Math.random() * W, y:Math.random() * H, r:Math.random() * 2.2 + .6, vx:(Math.random() - .5) * .3, vy:-Math.random() * .5 - .15, h:270 + Math.random() * 60, a:Math.random() * .6 + .3}));
+  if (reduce) drawFx(true);
+}
+function drawFx(once){
+  ctx.clearRect(0, 0, W, H);
+  for (const p of parts){
+    if (!once){
+      const dx = p.x - mouse.x, dy = p.y - mouse.y, d2 = dx * dx + dy * dy;
+      if (d2 < 14000){ const f = (14000 - d2) / 14000 * 1.6; p.x += dx / Math.sqrt(d2 + .01) * f; p.y += dy / Math.sqrt(d2 + .01) * f }
+      p.x += p.vx; p.y += p.vy;
+      if (p.y < -10){ p.y = H + 10; p.x = Math.random() * W } if (p.x < -10) p.x = W + 10; if (p.x > W + 10) p.x = -10;
+    }
+    ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 7);
+    ctx.fillStyle = `hsla(${p.h},100%,78%,${p.a})`; ctx.shadowColor = `hsl(${p.h},100%,65%)`; ctx.shadowBlur = 10; ctx.fill();
+  }
+  ctx.shadowBlur = 0;
+  for (let i = 0; i < parts.length; i++) for (let j = i + 1; j < parts.length; j++){
+    const a = parts[i], b = parts[j], dx = a.x - b.x, dy = a.y - b.y, d = dx * dx + dy * dy;
+    if (d < 7000){ ctx.strokeStyle = `rgba(216,180,254,${(1 - d / 7000) * .18})`; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke() }
+  }
+  if (!once && visible) raf = requestAnimationFrame(() => drawFx(false));
+}
+const fxRo = new ResizeObserver(sizeFx); fxRo.observe(cv);
+$('#top').addEventListener('pointermove', e => { const r = cv.getBoundingClientRect(); mouse.x = e.clientX - r.left; mouse.y = e.clientY - r.top });
+$('#top').addEventListener('pointerleave', () => { mouse.x = mouse.y = -999 });
+const fxIo = new IntersectionObserver(es => { visible = es[0].isIntersecting; cancelAnimationFrame(raf); if (visible && !reduce) drawFx(false) });
+fxIo.observe(cv);
+
+/* ---------- Запуск ---------- */
+function refreshSite(){ renderCats(); renderTabs(); renderGrid(); saveCart(); applySettings() }
+$('#yr').textContent = new Date().getFullYear();
+/* ---------- Переключение языка ---------- */
+function applyLang(){
+  document.documentElement.lang = lang;
+  $$('[data-i18n]').forEach(e => e.innerHTML = t(e.dataset.i18n));
+  $$('[data-i18n-ph]').forEach(e => e.placeholder = t(e.dataset.i18nPh));
+  $$('[data-lang]').forEach(b => { b.classList.toggle('on', b.dataset.lang === lang); b.setAttribute('aria-pressed', b.dataset.lang === lang) });
+  refreshSite(); renderCart();
+}
+$$('[data-lang]').forEach(b => b.addEventListener('click', () => { if (lang === b.dataset.lang) return; lang = b.dataset.lang; LS.set('relaxkg_lang', lang); applyLang() }));
+applyLang();
+observeReveal();
+initAuth();
+loadFromDb();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('#oName,#oPhone,#oAddr,#oNote,#q').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
