@@ -205,7 +205,7 @@ header{position:sticky;top:0;z-index:40;backdrop-filter:blur(14px);-webkit-backd
       <p class="hero-p" id="heroText">Деликатные товары для него, для неё и для двоих. Анонимная упаковка, быстрая доставка и консультация менеджера.</p>
       <div class="hbtns">
         <a class="btn" href="#catalog" data-i18n="hero_go">Перейти в каталог</a>
-        <a class="btn ghost" href="#cats" data-i18n="m_cats">Категории</a>
+        <a class="btn ghost" href="#how" data-i18n="nav_how">Как заказать</a>
       </div>
       <div class="chips">
         <span class="chip" data-i18n="chip1"><b>Анонимно</b> — упаковка без надписей</span>
@@ -251,12 +251,7 @@ header{position:sticky;top:0;z-index:40;backdrop-filter:blur(14px);-webkit-backd
 @media(max-width:980px){.cgrid{grid-template-columns:1fr;gap:10px}}
 @media(max-width:480px){.ccard{grid-template-columns:60px minmax(0,1fr) auto;gap:12px;padding:10px}.ccard .art{width:60px;height:60px;border-radius:14px}.ccard h3{font-size:17px}.ccard p{font-size:13px}.ccard .go{width:34px;height:34px}}
 </style>
-<section id="cats" class="wrap">
-  <div class="shd reveal">
-    <div><h2 data-i18n="m_cats">Категории</h2><p data-i18n="cats_p">Выберите раздел — каталог сразу покажет подходящие товары.</p></div>
-  </div>
-  <div class="cgrid" id="catGrid"></div>
-</section>
+
 
 <!-- ===== Каталог ===== -->
 <style>
@@ -804,7 +799,8 @@ function catArt(c){
 }
 function renderCats(){
   const count = id => products.filter(p => p.cat === id).length;
-  $('#catGrid').innerHTML = CATS.map((c, i) => `
+  const cg = $('#catGrid');
+  if (cg) cg.innerHTML = CATS.map((c, i) => `
     <a class="ccard tilt reveal" href="#catalog" data-cat="${c.id}" style="--cc:${c.color};transition-delay:${i * 90}ms">
       <span class="art">${catArt(c)}</span>
       <span><h3>${cn(c)}</h3><p>${ctext(c)}</p><span class="cnt">${count(c.id)} ${itemsWord(count(c.id))}</span></span>
